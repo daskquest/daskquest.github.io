@@ -36,7 +36,7 @@ body {
 }
 .author-signature b { color: #7c6aff; font-style: italic; font-size: 16px; }
 
-/* МОДАЛЬНОЕ ОКНО (КАК ИГРАТЬ) */
+/* МОДАЛЬНОЕ ОКНО */
 .modal-overlay {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
@@ -66,7 +66,7 @@ body {
   display: none; flex: 1; padding: 30px 20px;
   max-width: 900px; width: 100%; margin: 0 auto; text-align: center;
 }
-#screen-map { max-width: 1100px; }
+#screen-map { max-width: 1200px; }
 .screen.active {
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   animation: fadeIn 0.4s ease;
@@ -155,26 +155,27 @@ body {
 }
 .quiz-fact.show { display: block; animation: fadeIn 0.3s ease; }
 
-/* КАРТА — теперь горизонтальная, подстраивается под экран */
+/* КАРТА — УВЕЛИЧЕННЫЙ РАЗМЕР */
 .map-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 16px; max-width: 1000px; margin: 0 auto 30px; width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px; max-width: 1200px; margin: 0 auto 30px; width: 100%;
 }
 .map-level {
   background: rgba(255,255,255,0.08); border: 2px solid rgba(124,106,255,0.4);
-  border-radius: 20px; padding: 20px 15px; cursor: pointer;
+  border-radius: 24px; padding: 30px 20px; cursor: pointer;
   transition: all 0.3s; text-align: center;
+  min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
 .map-level:hover:not(.locked) {
-  transform: translateY(-6px); border-color: #7c6aff;
-  background: rgba(124,106,255,0.2); box-shadow: 0 10px 30px rgba(124,106,255,0.4);
+  transform: translateY(-8px) scale(1.02); border-color: #7c6aff;
+  background: rgba(124,106,255,0.2); box-shadow: 0 15px 40px rgba(124,106,255,0.4);
 }
 .map-level.locked { opacity: 0.5; cursor: not-allowed; }
 .map-level.done { border-color: #2ecc71; background: rgba(46,204,113,0.15); }
-.level-icon { font-size: 48px; margin-bottom: 10px; }
-.level-name { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
-.level-status { font-size: 13px; color: #aaa; }
+.level-icon { font-size: 64px; margin-bottom: 15px; }
+.level-name { font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+.level-status { font-size: 15px; color: #aaa; }
 .map-level.done .level-status { color: #2ecc71; font-weight: bold; }
 
 .game-header {
@@ -270,7 +271,7 @@ body {
 .dot-yellow { background: #ffd93d; }
 .dot-gray { background: #666; }
 
-/* БАГ (С ВИЗУАЛОМ И СТРЕЛКОЙ) */
+/* БАГ */
 .bug-visual {
   display: grid; grid-template-columns: repeat(3, 60px);
   gap: 5px; justify-content: center; margin: 20px auto;
@@ -372,7 +373,7 @@ body {
 .numsys-task sub { font-size: 16px; color: #7c6aff; }
 .numsys-visual { display: flex; gap: 10px; justify-content: center; margin: 15px 0; flex-wrap: wrap; }
 .bit-box {
-  width: 58px; padding: 10px 0; border-radius: 12px;
+  width: 65px; padding: 10px 0; border-radius: 12px;
   background: rgba(0,0,0,0.3); border: 2px solid rgba(124,106,255,0.5);
   text-align: center;
 }
@@ -387,6 +388,42 @@ body {
 .numsys-cheat b { color: #2ecc71; }
 .numsys-cheat .ex { color: #ffd93d; font-weight: bold; }
 .numsys-cheat-title { font-size: 15px; font-weight: bold; color: #2ecc71; margin-bottom: 8px; }
+
+/* ЛОГИКА */
+.logic-display {
+  font-size: 32px; font-weight: bold; margin: 20px auto; padding: 30px;
+  background: rgba(0,0,0,0.3); border-radius: 20px; border: 2px solid rgba(124,106,255,0.5);
+  max-width: 500px; text-align: center; letter-spacing: 2px;
+}
+.logic-gate { color: #ffd93d; margin: 0 15px; }
+.logic-btn {
+  padding: 15px 30px; margin: 10px; border: none; border-radius: 15px;
+  font-size: 24px; font-weight: bold; color: #fff; cursor: pointer;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  transition: all 0.2s; min-width: 80px;
+}
+.logic-btn:hover { transform: scale(1.1); background: linear-gradient(135deg, #2ecc71, #27ae60); }
+
+/* СОРТИРОВКА */
+.sorting-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 15px;
+  margin: 20px auto; max-width: 600px;
+}
+.sort-item {
+  width: 70px; height: 70px; border-radius: 15px;
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: bold; color: #fff;
+  cursor: pointer; transition: all 0.3s; border: 2px solid transparent;
+  box-shadow: 0 4px 10px rgba(231,76,60,0.4);
+}
+.sort-item:hover:not(.sorted) { transform: translateY(-5px) scale(1.1); }
+.sort-item.sorted {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  border-color: #fff; cursor: default; transform: scale(1);
+  box-shadow: 0 4px 10px rgba(46,204,113,0.4);
+}
+.sort-item.wrong { animation: shake 0.4s ease; background: linear-gradient(135deg, #f39c12, #d35400); }
 
 .game-message { min-height: 30px; font-size: 15px; font-weight: bold; margin-bottom: 15px; transition: all 0.3s; }
 .game-message.ok { color: #2ecc71; }
@@ -408,9 +445,10 @@ body {
   .logo { font-size: 18px; }
   .author-signature { font-size: 12px; padding: 4px 10px; }
   .score-display { font-size: 13px; padding: 4px 10px; }
-  .map-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
-  .level-icon { font-size: 36px; }
-  .level-name { font-size: 14px; }
+  .map-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .map-level { padding: 20px 15px; min-height: 140px; }
+  .level-icon { font-size: 48px; }
+  .level-name { font-size: 16px; }
   .robot-face { font-size: 60px; }
   .slot { min-width: 100px; padding: 12px 8px; }
   .cell { width: 45px; height: 45px; font-size: 20px; }
@@ -423,7 +461,9 @@ body {
   .bug-cell { width: 45px; height: 45px; font-size: 20px; }
   .modal-content { padding: 20px; }
   .numsys-task { font-size: 26px; }
-  .bit-box { width: 46px; }
+  .bit-box { width: 50px; }
+  .logic-display { font-size: 24px; padding: 20px; }
+  .sort-item { width: 55px; height: 55px; font-size: 22px; }
 }
 </style>
 </head>
@@ -595,17 +635,48 @@ body {
   <input type="text" class="cipher-input" id="numsys-input" placeholder="Твой ответ" style="letter-spacing:2px;">
   <div class="game-message" id="numsys-message"></div>
   <div class="numsys-cheat">
-    <div class="numsys-cheat-title">💡 Шпаргалка: как это сделать</div>
-    <b>Двоичная система</b> — только 0 и 1. Каждый разряд — это «вес»: справа налево <span class="ex">1, 2, 4, 8, 16, 32...</span><br>
-    <b>Из двоичной в десятичную:</b> сложи веса там, где стоит 1.<br>
-    Пример: <span class="ex">1011₂ = 8 + 0 + 2 + 1 = 11₁₀</span><br>
-    <b>Из десятичной в двоичную:</b> подбери веса, которые в сумме дают число, и поставь под ними 1, а остальные — 0.<br>
-    Пример: <span class="ex">11 = 8 + 2 + 1 → 1011₂</span>
+    <div class="numsys-cheat-title">💡 Шпаргалка: как переводят в школе</div>
+    <b>Из двоичной в десятичную:</b><br>
+    1. Начни с крайней <b>правой</b> цифры (это позиция 0).<br>
+    2. Умножь каждую цифру на 2 в степени её позиции (справа налево: 2⁰, 2¹, 2², 2³...).<br>
+    3. Сложи все полученные значения.<br>
+    Пример: <span class="ex">1011₂</span><br>
+    • 1 × 2³ = 8<br>
+    • 0 × 2² = 0<br>
+    • 1 × 2¹ = 2<br>
+    • 1 × 2⁰ = 1<br>
+    Сумма: <span class="ex">8 + 0 + 2 + 1 = 11₁₀</span>
   </div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Системы счисления', 'Люди считают в <b>десятичной</b> системе (цифры 0–9), а компьютер — в <b>двоичной</b> (только 0 и 1).<br><br><b>Как перевести 1011₂ в обычное число:</b><br>1. Подпиши веса разрядов справа налево: 1, 2, 4, 8.<br>2. Сложи веса, где стоит 1: 8 + 2 + 1 = 11.<br><br><b>Как перевести 11 в двоичное:</b><br>1. Подбери веса из 1, 2, 4, 8, 16..., чтобы в сумме вышло 11: это 8 + 2 + 1.<br>2. Под этими весами пиши 1, под остальными — 0: получится 1011.<br><br>На экране есть «шпаргалка» и разбор с весами — смотри на него, если забыл!')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Системы счисления', 'Люди считают в <b>десятичной</b> системе (цифры 0–9), а компьютер — в <b>двоичной</b> (только 0 и 1).<br><br><b>Как перевести 1011₂ в обычное число:</b><br>1. Подпиши степени двойки справа налево: 2⁰, 2¹, 2², 2³.<br>2. Умножь каждую цифру на её степень: 1×8, 0×4, 1×2, 1×1.<br>3. Сложи результаты: 8 + 0 + 2 + 1 = 11.<br><br>На экране есть «шпаргалка» и разбор со степенями — смотри на него, если забыл!')">❓ Как играть</button>
     <button class="btn btn-run" onclick="checkNumsys()">✓ Проверить</button>
     <button class="btn btn-back" onclick="startNumsysGame()">↺ Сброс</button>
+    <button class="btn btn-back" onclick="backToMap()">← На карту</button>
+  </div>
+</main>
+
+<!-- ИГРА 9 -->
+<main class="screen" id="screen-logic">
+  <div class="game-header"><h2>⚡ Логические вентили</h2><div class="game-progress" id="logic-progress">Пример 1 из 3</div></div>
+  <p class="game-desc" id="logic-desc">Определи результат логической операции.</p>
+  <div class="logic-display" id="logic-display"></div>
+  <div class="game-buttons" id="logic-options"></div>
+  <div class="game-message" id="logic-message"></div>
+  <div class="game-buttons">
+    <button class="btn btn-help" onclick="showHelp('Логика', 'Компьютер понимает только 0 (ложь) и 1 (истина).<br><br><b>AND (И, ∧):</b> 1 только если оба 1.<br><b>OR (ИЛИ, ∨):</b> 1 если хотя бы один 1.<br><b>XOR (Исключающее ИЛИ, ⊕):</b> 1 если значения разные.<br><b>NOT (НЕ, ¬):</b> меняет 0 на 1 и 1 на 0.')">❓ Как играть</button>
+    <button class="btn btn-back" onclick="backToMap()">← На карту</button>
+  </div>
+</main>
+
+<!-- ИГРА 10 -->
+<main class="screen" id="screen-sorting">
+  <div class="game-header"><h2>🔢 Сортировка чисел</h2><div class="game-progress" id="sorting-progress">Уровень 1 из 3</div></div>
+  <p class="game-desc">Нажимай на числа в порядке возрастания (от меньшего к большему), чтобы отсортировать их!</p>
+  <div class="sorting-grid" id="sorting-grid"></div>
+  <div class="game-message" id="sorting-message"></div>
+  <div class="game-buttons">
+    <button class="btn btn-help" onclick="showHelp('Сортировка', 'Алгоритмы сортировки упорядочивают данные.<br><br>1. Перед тобой набор чисел в случайном порядке.<br>2. Нажимай на них строго от самого маленького к самому большому.<br>3. Правильно нажатое число станет зелёным и заблокируется.<br>4. Собери весь ряд по порядку!')">❓ Как играть</button>
+    <button class="btn btn-back" onclick="startSortingGame()">↺ Сброс</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
@@ -623,7 +694,7 @@ function closeModal() {
   document.getElementById('modal-overlay').classList.remove('show');
 }
 
-const TOTAL_LEVELS = 8;
+const TOTAL_LEVELS = 10;
 const game = { difficulty: 'easy', score: 0, unlockedLevels: TOTAL_LEVELS, completedLevels: [] };
 const quizData = [
   { q: 'Для чего нужен процессор?', o: ['Для хранения фото', 'Для вычислений (мозг ПК)', 'Для вывода звука'], a: 1, fact: 'Процессор выполняет все вычисления в компьютере.' },
@@ -675,7 +746,8 @@ function updateMap() {
     { icon: '🔧', name: 'Ремонт' }, { icon: '🧭', name: 'Курьер' },
     { icon: '🕵️', name: 'Взломщик' }, { icon: '🐛', name: 'Баг' },
     { icon: '🧩', name: 'Пятнашки' }, { icon: '🧠', name: 'Память' },
-    { icon: '🔤', name: 'Шифр Цезаря' }, { icon: '🧮', name: 'Системы счисления' }
+    { icon: '🔤', name: 'Шифр Цезаря' }, { icon: '🧮', name: 'Системы счисления' },
+    { icon: '⚡', name: 'Логика' }, { icon: '🔢', name: 'Сортировка' }
   ];
   document.getElementById('map-grid').innerHTML = levels.map((l, i) => {
     const n = i + 1; let status = 'Доступно'; let cls = '';
@@ -689,6 +761,7 @@ function openLevel(n) {
   if (n === 1) startRobotGame(); else if (n === 2) startCourierGame(); else if (n === 3) startHackerGame();
   else if (n === 4) startBugGame(); else if (n === 5) startPuzzleGame(); else if (n === 6) startMemoryGame();
   else if (n === 7) startCipherGame(); else if (n === 8) startNumsysGame();
+  else if (n === 9) startLogicGame(); else if (n === 10) startSortingGame();
 }
 function finishLevel(n) {
   if (!game.completedLevels.includes(n)) game.completedLevels.push(n);
@@ -913,7 +986,7 @@ function checkMemory() {
 }
 function setMemoryMessage(text, type) { const el = document.getElementById('memory-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 7. ШИФР ЦЕЗАРЯ (сдвиг = 2) =====
+// ===== 7. ШИФР ЦЕЗАРЯ =====
 const CAESAR_SHIFT = 2;
 let cipher = { round: 1, totalRounds: 1, word: '', encoded: '' };
 function startCipherGame() { cipher.round = 1; cipher.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadCipherRound(); showScreen('screen-cipher'); }
@@ -957,11 +1030,11 @@ function loadNumsysRound() {
   const input = document.getElementById('numsys-input');
   if (numsys.mode === 'b2d') {
     task.innerHTML = numsys.bin + '<sub>2</sub> → ?<sub>10</sub>';
-    desc.textContent = 'Переведи двоичное число в десятичное. Сложи веса (1, 2, 4, 8...) там, где стоит 1.';
+    desc.textContent = 'Переведи двоичное число в десятичное. Умножь каждую цифру на 2 в степени позиции (справа налево, начиная с 0) и сложи результаты.';
     input.placeholder = 'Ответ числом'; input.inputMode = 'numeric';
   } else {
     task.innerHTML = numsys.value + '<sub>10</sub> → ?<sub>2</sub>';
-    desc.textContent = 'Переведи десятичное число в двоичное. Подбери веса, которые в сумме дают число.';
+    desc.textContent = 'Переведи десятичное число в двоичное. Подбери степени двойки, которые в сумме дают число, и поставь под ними 1.';
     input.placeholder = 'Ответ из 0 и 1'; input.inputMode = 'text';
   }
   renderNumsysVisual();
@@ -969,15 +1042,26 @@ function loadNumsysRound() {
 }
 function renderNumsysVisual() {
   const bits = numsys.bin.split('');
-  const weights = bits.map((b, i) => Math.pow(2, bits.length - 1 - i));
+  const len = bits.length;
   let html = '';
-  bits.forEach((b, i) => {
+  for (let i = 0; i < len; i++) {
+    const bit = bits[i];
+    const power = len - 1 - i;
+    const value = parseInt(bit) * Math.pow(2, power);
     if (numsys.mode === 'b2d') {
-      html += `<div class="bit-box"><div class="bit ${b === '1' ? 'one' : ''}">${b}</div><div class="weight">${weights[i]}</div></div>`;
+      html += `<div class="bit-box">
+        <div class="bit ${bit === '1' ? 'one' : ''}">${bit}</div>
+        <div class="weight">× 2<sup>${power}</sup></div>
+        <div class="weight" style="color:#ffd93d; font-weight:bold;">= ${value}</div>
+      </div>`;
     } else {
-      html += `<div class="bit-box"><div class="bit">?</div><div class="weight">${weights[i]}</div></div>`;
+      html += `<div class="bit-box">
+        <div class="bit">?</div>
+        <div class="weight">2<sup>${power}</sup></div>
+        <div class="weight" style="color:#aaa;">=${Math.pow(2, power)}</div>
+      </div>`;
     }
-  });
+  }
   document.getElementById('numsys-visual').innerHTML = html;
 }
 function checkNumsys() {
@@ -997,14 +1081,115 @@ function checkNumsys() {
   } else {
     if (numsys.mode === 'b2d') {
       const sum = numsys.bin.split('').map((b, i) => b === '1' ? Math.pow(2, numsys.bin.length - 1 - i) : 0).filter(x => x > 0).join(' + ');
-      setNumsysMessage(`❌ Не то. Сложи веса под единицами: ${sum} = ?`, 'info');
+      setNumsysMessage(`❌ Не то. Сложи значения под единицами: ${sum} = ?`, 'info');
     } else {
-      setNumsysMessage(`❌ Не то. Подбери веса из 1, 2, 4, 8... Так, чтобы в сумме вышло ${numsys.value}.`, 'info');
+      setNumsysMessage(`❌ Не то. Подбери степени двойки (1, 2, 4, 8...), чтобы в сумме вышло ${numsys.value}.`, 'info');
     }
   }
 }
 function setNumsysMessage(text, type) { const el = document.getElementById('numsys-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('screen-numsys').classList.contains('active')) checkNumsys(); });
+
+// ===== 9. ЛОГИКА =====
+let logic = { round: 1, totalRounds: 3, answer: 0 };
+function startLogicGame() {
+  logic.round = 1; logic.totalRounds = game.difficulty === 'easy' ? 3 : 5;
+  loadLogicRound(); showScreen('screen-logic');
+}
+function loadLogicRound() {
+  document.getElementById('logic-progress').textContent = `Пример ${logic.round} из ${logic.totalRounds}`;
+  const gates = [
+    { name: 'AND (И)', symbol: '∧', func: (a,b) => a & b },
+    { name: 'OR (ИЛИ)', symbol: '∨', func: (a,b) => a | b },
+    { name: 'XOR (Искл. ИЛИ)', symbol: '⊕', func: (a,b) => a ^ b }
+  ];
+  const isNot = Math.random() > 0.7;
+  let a = Math.random() > 0.5 ? 1 : 0;
+  let b = Math.random() > 0.5 ? 1 : 0;
+  let gate, ans;
+  
+  if (isNot) {
+    gate = { name: 'NOT (НЕ)', symbol: '¬' };
+    ans = a === 1 ? 0 : 1;
+    document.getElementById('logic-display').innerHTML = `${gate.symbol} ${a} = ?`;
+  } else {
+    gate = gates[Math.floor(Math.random() * gates.length)];
+    ans = gate.func(a, b);
+    document.getElementById('logic-display').innerHTML = `${a} <span class="logic-gate">${gate.symbol}</span> ${b} = ?`;
+  }
+  logic.answer = ans;
+  document.getElementById('logic-options').innerHTML = `
+    <button class="logic-btn" onclick="checkLogic(0)">0</button>
+    <button class="logic-btn" onclick="checkLogic(1)">1</button>
+  `;
+  setLogicMessage('', '');
+}
+function checkLogic(val) {
+  if (val === logic.answer) {
+    const points = game.difficulty === 'easy' ? 10 : 15; game.score += points; updateScore();
+    setLogicMessage(`✅ Верно! +${points}`, 'ok');
+    setTimeout(() => {
+      if (logic.round < logic.totalRounds) { logic.round++; loadLogicRound(); }
+      else finishLevel(9);
+    }, 1500);
+  } else {
+    setLogicMessage('❌ Неверно, попробуй ещё раз!', 'err');
+  }
+}
+function setLogicMessage(text, type) { const el = document.getElementById('logic-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
+
+// ===== 10. СОРТИРОВКА =====
+let sorting = { round: 1, totalRounds: 3, numbers: [], sortedFlags: [], expectedOrder: [], currentStep: 0 };
+function startSortingGame() {
+  sorting.round = 1; sorting.totalRounds = game.difficulty === 'easy' ? 3 : 5;
+  loadSortingRound(); showScreen('screen-sorting');
+}
+function loadSortingRound() {
+  document.getElementById('sorting-progress').textContent = `Уровень ${sorting.round} из ${sorting.totalRounds}`;
+  const count = game.difficulty === 'easy' ? 4 : 6;
+  let nums = [];
+  for(let i=0; i<count; i++) nums.push(Math.floor(Math.random() * 90) + 10);
+  nums = [...new Set(nums)];
+  while(nums.length < count) nums.push(Math.floor(Math.random() * 90) + 10);
+  
+  sorting.numbers = shuffle(nums);
+  sorting.sortedFlags = new Array(count).fill(false);
+  sorting.expectedOrder = [...sorting.numbers].sort((a,b) => a - b);
+  sorting.currentStep = 0;
+  
+  renderSorting();
+  setSortingMessage('', '');
+}
+function renderSorting() {
+  document.getElementById('sorting-grid').innerHTML = sorting.numbers.map((num, i) => {
+    let cls = 'sort-item';
+    if (sorting.sortedFlags[i]) cls += ' sorted';
+    return `<div class="${cls}" onclick="clickSort(${i})">${num}</div>`;
+  }).join('');
+}
+function clickSort(idx) {
+  if (sorting.sortedFlags[idx]) return;
+  const expected = sorting.expectedOrder[sorting.currentStep];
+  if (sorting.numbers[idx] === expected) {
+    sorting.sortedFlags[idx] = true;
+    sorting.currentStep++;
+    renderSorting();
+    if (sorting.currentStep === sorting.numbers.length) {
+      const points = game.difficulty === 'easy' ? 15 : 25; game.score += points; updateScore();
+      setSortingMessage(`✅ Отсортировано! +${points}`, 'ok');
+      setTimeout(() => {
+        if (sorting.round < sorting.totalRounds) { sorting.round++; loadSortingRound(); }
+        else finishLevel(10);
+      }, 1500);
+    }
+  } else {
+    const el = document.querySelectorAll('.sort-item')[idx];
+    el.classList.add('wrong');
+    setTimeout(() => el.classList.remove('wrong'), 400);
+    setSortingMessage('❌ Не то число! Ищи наименьшее из оставшихся.', 'err');
+  }
+}
+function setSortingMessage(text, type) { const el = document.getElementById('sorting-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
 // Инициализация
 renderLearnChips();
