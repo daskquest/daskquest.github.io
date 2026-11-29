@@ -186,6 +186,7 @@ body {
 .game-desc { color: #ccc; margin-bottom: 20px; font-size: 15px; line-height: 1.5; }
 
 /* РЕМОНТ */
+.timer-display { font-size: 24px; color: #ffd93d; font-weight: bold; margin-bottom: 10px; }
 .robot-area { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-bottom: 25px; width: 100%; }
 .robot-face { font-size: 80px; transition: transform 0.3s; }
 .robot-face.happy { animation: bounce 0.5s ease 2; }
@@ -211,7 +212,6 @@ body {
 .part:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 8px 20px rgba(52,152,219,0.5); }
 .part.fake { background: linear-gradient(135deg, #e67e22, #d35400); }
 .part.used { opacity: 0.3; pointer-events: none; transform: scale(0.9); }
-.timer-display { font-size: 24px; color: #ffd93d; font-weight: bold; margin-bottom: 10px; }
 
 /* КУРЬЕР */
 .grid-board {
@@ -287,6 +287,8 @@ body {
 .bug-cell.robot::after {
   content: '⬆️'; position: absolute; top: -10px; font-size: 20px;
 }
+.bug-cell.robot.dir-right::after { content: '➡️'; top: 50%; right: -15px; transform: translateY(-50%); }
+.bug-cell.robot.dir-left::after { content: '⬅️'; top: 50%; left: -15px; transform: translateY(-50%); }
 .bug-hint {
   font-size: 14px; color: #ffd93d; margin-bottom: 15px;
   padding: 10px; background: rgba(255,217,61,0.1);
@@ -375,6 +377,7 @@ body {
   border-radius: 20px; display: inline-block;
   margin-bottom: 15px; position: relative; font-size: 16px;
   max-width: 80%; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  min-height: 50px;
 }
 .speech-bubble::after {
   content: ''; position: absolute; bottom: -10px; left: 50%;
@@ -383,12 +386,34 @@ body {
   border-right: 10px solid transparent;
   border-top: 10px solid #fff;
 }
-.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 15px; }
+.robik-chat {
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: 600px; margin: 20px auto;
+}
+.chat-question {
+  background: rgba(124,106,255,0.2); border: 1px solid rgba(124,106,255,0.5);
+  color: #fff; padding: 12px 16px; border-radius: 15px 15px 15px 0;
+  cursor: pointer; transition: all 0.2s; text-align: left;
+  font-size: 14px;
+}
+.chat-question:hover { background: rgba(124,106,255,0.4); transform: translateX(5px); }
+.chat-answer {
+  background: rgba(46,204,113,0.2); border: 1px solid rgba(46,204,113,0.5);
+  color: #fff; padding: 12px 16px; border-radius: 15px 15px 0 15px;
+  text-align: right; font-size: 14px; display: none;
+  animation: fadeIn 0.3s ease;
+}
+.chat-answer.show { display: block; }
+
+/* Магазин (горизонтально для ПК) */
+.shop-grid { 
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 15px; 
+}
 .shop-item {
   background: rgba(255,255,255,0.08);
   border: 2px solid rgba(124,106,255,0.4);
   border-radius: 12px; padding: 15px 10px; text-align: center;
-  transition: all 0.2s;
+  transition: all 0.2s; width: 130px; flex-shrink: 0;
 }
 .shop-item.owned { border-color: #2ecc71; }
 .shop-item.equipped { border-color: #ffd93d; background: rgba(255,217,61,0.15); }
@@ -422,7 +447,7 @@ body {
   .bug-visual { grid-template-columns: repeat(3, 45px); }
   .bug-cell { width: 45px; height: 45px; font-size: 20px; }
   .modal-content { padding: 20px; }
-  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  .shop-item { width: 45%; }
 }
 </style>
 </head>
@@ -474,7 +499,7 @@ body {
   <h2>🗺️ Карта уровней</h2>
   <p class="map-subtitle">Сложность: <b id="map-difficulty">Лёгкий</b></p>
   <div class="map-grid" id="map-grid"></div>
-  <button class="btn btn-robik" onclick="showScreen('screen-robik-world')" style="width: 100%; max-width: 700px; margin-bottom: 15px;">🤖 Мир Робика (Магазин)</button>
+  <button class="btn btn-robik" onclick="showScreen('screen-robik-world')" style="width: 100%; max-width: 700px; margin-bottom: 15px;">🤖 Мир Робика (Магазин и Чат)</button>
   <button class="btn btn-back" onclick="backToStart()">← На главную</button>
 </main>
 
@@ -482,19 +507,33 @@ body {
 <main class="screen" id="screen-robik-world">
   <h2>🌍 Мир Робика</h2>
   <div class="robik-world-bg">
-    <div class="speech-bubble" id="robik-speech">Привет! Я Робик! Зарабатывай звёзды в играх и покупай мне подарки! 🎁</div>
+    <div class="speech-bubble" id="robik-speech">Привет! Я Робик! Задавай мне вопросы или покупай мне подарки! 🎁</div>
     <div style="margin: 20px 0;">
       <svg class="robik-svg" id="robik-display" viewBox="0 0 200 240"></svg>
     </div>
-    <div class="game-buttons">
-      <button class="btn btn-help" onclick="talkRobik()">💬 Поговорить</button>
-      <button class="btn btn-back" onclick="showScreen('screen-map')">← На карту</button>
+    
+    <!-- Чат с Робиком -->
+    <div class="robik-chat" id="robik-chat">
+      <button class="chat-question" onclick="askRobik(0)">❓ Кто тебя создал?</button>
+      <div class="chat-answer" id="chat-ans-0">Меня создала Егорова Дарья специально для проекта DaskQuest! 💻</div>
+      
+      <button class="chat-question" onclick="askRobik(1)">❓ Что такое алгоритм?</button>
+      <div class="chat-answer" id="chat-ans-1">Алгоритм — это чёткая последовательность действий для решения задачи, как рецепт приготовления блюда! 📋</div>
+      
+      <button class="chat-question" onclick="askRobik(2)">❓ Как заработать больше звёзд?</button>
+      <div class="chat-answer" id="chat-ans-2">Проходи игры на карте, особенно на "Сложном" уровне, и отвечай на вопросы в викторине на главном экране! ⭐</div>
     </div>
   </div>
+
   <h3 style="color: #7c6aff; margin-top: 20px;">🎨 Цвета корпуса</h3>
   <div class="shop-grid" id="shop-colors"></div>
+  
   <h3 style="color: #ff6ac1; margin-top: 20px;">👔 Одежда</h3>
   <div class="shop-grid" id="shop-clothes"></div>
+
+  <div class="game-buttons" style="margin-top: 30px;">
+    <button class="btn btn-back" onclick="showScreen('screen-map')">← На карту</button>
+  </div>
 </main>
 
 <!-- ИГРА 1: РЕМОНТ -->
@@ -503,7 +542,7 @@ body {
     <h2>🔧 Ремонт робота Робика</h2>
     <div class="game-progress" id="robot-progress">Раунд 1 из 3</div>
   </div>
-  <div class="timer-display" id="robot-timer">⏱ 45</div>
+  <div class="timer-display" id="robot-timer">⏱ 60</div>
   <p id="robot-desc" class="game-desc">Нажми на деталь, чтобы поставить её в нужный слот.</p>
   <div class="robot-area"><div class="robot-face" id="robot-face">🤖</div><div class="slots" id="robot-slots"></div></div>
   <div class="parts" id="robot-parts"></div>
@@ -629,6 +668,7 @@ if (savedRobik) {
 } else {
   game.robik = { color: 'blue', clothes: 'none', ownedColors: ['blue'], ownedClothes: ['none'] };
 }
+function saveRobik() { localStorage.setItem('daskQuestRobik', JSON.stringify(game.robik)); }
 
 const quizData = [
   { q: 'Для чего нужен процессор?', o: ['Для хранения фото', 'Для вычислений (мозг ПК)', 'Для вывода звука'], a: 1, fact: 'Процессор выполняет все вычисления в компьютере.' },
@@ -699,7 +739,7 @@ function shuffle(a) {
 }
 
 // ==========================================
-// === МИР РОБИКА (НОВОЕ) ===
+// === МИР РОБИКА ===
 // ==========================================
 const ROB_COLORS = [
   { id: 'blue', name: 'Синий', price: 0, hex: '#4cc9f0' },
@@ -715,13 +755,13 @@ const ROB_CLOTHES = [
   { id: 'hat', name: 'Цилиндр', price: 30, icon: '🎩' },
   { id: 'crown', name: 'Корона', price: 50, icon: '👑' }
 ];
-const ROB_PHRASES = [
-  "Привет! Я Робик! 👋", "Информатика — это весело! 💻", "Знаешь, что такое бит? Это 0 или 1!",
-  "Алгоритм — это план действий 📋", "Собирай звёзды и покупай мне подарки! ⭐",
-  "Процессор — это мозг компьютера 🧠", "Баг — это ошибка в программе 🐛"
-];
 
-function saveRobik() { localStorage.setItem('daskQuestRobik', JSON.stringify(game.robik)); }
+function askRobik(idx) {
+  document.querySelectorAll('.chat-answer').forEach(el => el.classList.remove('show'));
+  document.getElementById('chat-ans-' + idx).classList.add('show');
+  const phrases = ["Отличный вопрос!", "Я люблю отвечать на вопросы!", "Спроси ещё что-нибудь!"];
+  document.getElementById('robik-speech').textContent = phrases[Math.floor(Math.random() * phrases.length)];
+}
 
 function renderRobik() {
   const c = ROB_COLORS.find(x => x.id === game.robik.color) || ROB_COLORS[0];
@@ -756,10 +796,6 @@ function renderRobik() {
     <rect x="110" y="195" width="20" height="35" rx="5" fill="${bodyColor}" stroke="#000" stroke-width="2"/>
     ${clothesSvg}
   `;
-}
-
-function talkRobik() {
-  document.getElementById('robik-speech').textContent = ROB_PHRASES[Math.floor(Math.random() * ROB_PHRASES.length)];
 }
 
 function renderShop() {
@@ -804,7 +840,7 @@ function equipClothes(id) { game.robik.clothes = id; saveRobik(); renderShop(); 
 // ==========================================
 // === 1. РЕМОНТ (УСЛОЖНЁН) ===
 // ==========================================
-let robot = { round: 1, totalRounds: 1, needed: [], placed: [], available: [], timer: 45, timerInterval: null };
+let robot = { round: 1, totalRounds: 1, needed: [], placed: [], available: [], timer: 60, timerInterval: null };
 function startRobotGame() { 
   robot.round = 1; 
   robot.totalRounds = game.difficulty === 'easy' ? 1 : 3; 
@@ -881,7 +917,7 @@ function setRobotMessage(text, type) { const el = document.getElementById('robot
 
 
 // ==========================================
-// === 2. КУРЬЕР (БЕЗ ИЗМЕНЕНИЙ) ===
+// === 2. КУРЬЕР ===
 // ==========================================
 let courier = { size: 3, robot: {x:0,y:0}, start: {x:0,y:0}, goal: {x:2,y:2}, walls: [], commands: [], maxCommands: 6, level: 1, totalLevels: 1 };
 function startCourierGame() { courier.level = 1; courier.totalLevels = game.difficulty === 'easy' ? 1 : 3; loadCourierLevel(); showScreen('screen-courier'); }
@@ -933,7 +969,7 @@ function setCourierMessage(text, type) { const el = document.getElementById('cou
 
 
 // ==========================================
-// === 3. ВЗЛОМЩИК (БЕЗ ИЗМЕНЕНИЙ) ===
+// === 3. ВЗЛОМЩИК ===
 // ==========================================
 let hacker = { secret: [], attempts: [], maxAttempts: 8 };
 function startHackerGame() {
@@ -962,7 +998,7 @@ function setHackerMessage(text, type) { const el = document.getElementById('hack
 
 
 // ==========================================
-// === 4. БАГ (УЛУЧШЕН И ПЕРЕДЕЛАН) ===
+// === 4. БАГ (УЛУЧШЕН) ===
 // ==========================================
 let bug = { round: 1, totalRounds: 3 };
 function startBugGame() { bug.round = 1; bug.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadBugRound(); showScreen('screen-bug'); }
@@ -979,7 +1015,7 @@ function loadBugRound() {
       <div class="bug-cell robot dir-right">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
     `;
     lines = ['robot.move_forward()', 'robot.move_forward()', 'robot.turn_left()', 'robot.move_forward()'];
-    bugIndex = 2; // Должно быть turn_right
+    bugIndex = 2;
   } else if (bug.round === 2) {
     hintText = 'Программа должна вывести числа 1, 2, 3. Но она печатает каждое число дважды. Найди лишнюю строку.';
     visualHTML = `<div style="font-size:24px; padding: 15px; font-family: monospace; color: #ffd93d;">1<br>1<br>2<br>2<br>3<br>3</div>`;
@@ -993,7 +1029,7 @@ function loadBugRound() {
       <div class="bug-cell robot dir-right">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
     `;
     lines = ['while is_wall_ahead():', '    robot.move_forward()', 'print("Достиг цели!")'];
-    bugIndex = 0; // Должно быть while not is_wall_ahead()
+    bugIndex = 0;
   }
 
   bug.bugIndex = bugIndex;
@@ -1022,7 +1058,7 @@ function setBugMessage(text, type) { const el = document.getElementById('bug-mes
 
 
 // ==========================================
-// === 5. ПАЗЛ (БЕЗ ИЗМЕНЕНИЙ) ===
+// === 5. ПАЗЛ ===
 // ==========================================
 let puzzle = { board: [], moves: 0 };
 function startPuzzleGame() {
@@ -1048,12 +1084,7 @@ function movePuzzle(idx) {
   if (valid) { puzzle.board[emptyIdx] = puzzle.board[idx]; puzzle.board[idx] = 0; puzzle.moves++; renderPuzzle(); checkPuzzleWin(); }
 }
 function checkPuzzleWin() { if (puzzle.board.every((val, i) => val === (i + 1) % 9)) { game.score += 25; updateScore(); setPuzzleMessage('🎉 Собрано! +25 ⭐', 'ok'); setTimeout(() => finishLevel(5), 2000); } }
-function setPuzzleMessage(text, type) { const el = document.getElementById('puzzle-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
-
-
-// ==========================================
-// === 6. ПАМЯТЬ (БЕЗ ИЗМЕНЕНИЙ) ===
-// ==========================================
+function setPuzzleMessage(text, type) { const el = ==========================================
 let memory = { cards: [], flipped: [], matched: 0, pairs: 4, lock: false };
 function startMemoryGame() {
   memory.pairs = game.difficulty === 'easy' ? 4 : 6; let emojis = ['💻', '🖥️', '💾', '⌨️', '🖱️', '🖨️'].slice(0, memory.pairs);
@@ -1079,7 +1110,7 @@ function setMemoryMessage(text, type) { const el = document.getElementById('memo
 
 
 // ==========================================
-// === 7. ШИФР (БЕЗ ИЗМЕНЕНИЙ) ===
+// === 7. ШИФР ===
 // ==========================================
 let cipher = { round: 1, totalRounds: 1, word: '', encoded: '' };
 function startCipherGame() { cipher.round = 1; cipher.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadCipherRound(); showScreen('screen-cipher'); }
