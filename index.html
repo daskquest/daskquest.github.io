@@ -36,7 +36,7 @@ body {
 }
 .author-signature b { color: #7c6aff; font-style: italic; font-size: 16px; }
 
-/* МОДАЛЬНОЕ ОКНО (КАК ИГРАТЬ) */
+/* МОДАЛЬНОЕ ОКНО */
 .modal-overlay {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
@@ -58,8 +58,6 @@ body {
 .modal-close:hover { color: #fff; }
 .modal-title { font-size: 22px; color: #7c6aff; margin-bottom: 15px; font-weight: bold; }
 .modal-text { font-size: 15px; color: #ccc; line-height: 1.6; margin-bottom: 10px; }
-.modal-text ul { margin-left: 20px; margin-top: 5px; }
-.modal-text li { margin-bottom: 5px; }
 
 .screen {
   display: none; flex: 1; padding: 30px 20px;
@@ -97,6 +95,8 @@ body {
 .btn-run:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(124,106,255,0.6); }
 .btn-help { background: linear-gradient(135deg, #ffd93d, #f39c12); color: #000; box-shadow: 0 6px 20px rgba(255,217,61,0.4); }
 .btn-help:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(255,217,61,0.6); }
+.btn-world { background: linear-gradient(135deg, #ff6ac1, #c445a1); box-shadow: 0 6px 20px rgba(255,106,193,0.4); }
+.btn-world:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(255,106,193,0.6); }
 
 .difficulty-choice { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
 
@@ -211,6 +211,12 @@ body {
 .part:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 8px 20px rgba(52,152,219,0.5); }
 .part.fake { background: linear-gradient(135deg, #e67e22, #d35400); }
 .part.used { opacity: 0.3; pointer-events: none; transform: scale(0.9); }
+.timer-bar {
+  width: 100%; max-width: 500px; height: 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.1); margin: 0 auto 15px; overflow: hidden;
+}
+.timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg,#2ecc71,#ffd93d,#e74c3c); transition: width 0.5s linear; }
+.timer-text { font-size: 14px; color: #ffd93d; margin-bottom: 10px; }
 
 /* КУРЬЕР */
 .grid-board {
@@ -267,7 +273,7 @@ body {
 .dot-yellow { background: #ffd93d; }
 .dot-gray { background: #666; }
 
-/* БАГ (С ВИЗУАЛОМ И СТРЕЛКОЙ) */
+/* БАГ */
 .bug-visual {
   display: grid; grid-template-columns: repeat(3, 60px);
   gap: 5px; justify-content: center; margin: 20px auto;
@@ -283,8 +289,6 @@ body {
 .bug-cell.wall { background: rgba(100,100,100,0.4); border: 1px solid #666; }
 .bug-cell.goal { background: rgba(255,217,61,0.2); border: 1px solid #ffd93d; }
 .bug-cell.robot { background: rgba(46,204,113,0.3); border: 1px solid #2ecc71; }
-
-/* Стрелочка направления робота */
 .bug-cell.robot::after {
   content: '⬆️'; position: absolute; top: -10px; font-size: 20px;
 }
@@ -298,18 +302,24 @@ body {
 }
 
 .code-block {
-  background: rgba(0,0,0,0.5); border-radius: 15px; padding: 20px;
-  margin: 0 auto 20px; max-width: 500px; border: 2px solid rgba(124,106,255,0.4);
-  text-align: left; font-family: 'Consolas', monospace;
+  background: #1e1e2e; border-radius: 15px; padding: 15px 0;
+  margin: 0 auto 20px; max-width: 560px; border: 2px solid rgba(124,106,255,0.4);
+  text-align: left; font-family: 'Consolas','Courier New',monospace;
+  overflow-x: auto;
 }
 .code-line {
-  padding: 10px 15px; margin: 5px 0; border-radius: 8px;
-  background: rgba(124,106,255,0.15); font-size: 15px;
-  cursor: pointer; transition: all 0.2s; border: 2px solid transparent;
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 6px 15px; margin: 2px 0; font-size: 15px;
+  cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent;
+  white-space: pre;
 }
-.code-line:hover { background: rgba(124,106,255,0.3); border-color: #7c6aff; }
-.code-line.correct { background: rgba(46,204,113,0.3); border-color: #2ecc71; }
-.code-line.wrong { background: rgba(231,76,60,0.3); border-color: #e74c3c; }
+.code-line:hover { background: rgba(124,106,255,0.15); border-left-color: #7c6aff; }
+.code-line.correct { background: rgba(46,204,113,0.25); border-left-color: #2ecc71; }
+.code-line.wrong { background: rgba(231,76,60,0.25); border-left-color: #e74c3c; }
+.line-num { color: #555; font-size: 13px; min-width: 22px; text-align: right; user-select: none; }
+.line-text { color: #e0e0e0; }
+.kw { color: #ff79c6; } .num { color: #bd93f9; } .str { color: #f1fa8c; } .fn { color: #8be9fd; } .cmt { color: #6272a4; font-style: italic; }
+.indent { display: inline-block; width: 24px; }
 
 /* ПАЗЛ */
 .puzzle-grid {
@@ -366,6 +376,42 @@ body {
 .game-message.info { color: #ffd93d; }
 .game-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 
+/* МИР РОБИКА */
+.world-stage {
+  position: relative; width: 100%; max-width: 600px; height: 320px;
+  margin: 20px auto; border-radius: 25px;
+  background: linear-gradient(180deg, #1a1a3e 0%, #2a2a5e 60%, #3a3a7e 100%);
+  border: 2px solid rgba(124,106,255,0.5); overflow: hidden;
+  display: flex; justify-content: center; align-items: flex-end;
+}
+.world-stage::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+  background: rgba(124,106,255,0.15); border-top: 2px solid rgba(124,106,255,0.3);
+}
+.world-robot { font-size: 90px; margin-bottom: 40px; position: relative; z-index: 2; transition: all 0.4s; }
+.world-robot.celebrate { animation: bounce 0.6s ease 3; }
+.world-accessory { position: absolute; z-index: 3; font-size: 34px; }
+.acc-hat { top: 18px; left: 50%; transform: translateX(-50%); }
+.acc-glasses { top: 62px; left: 50%; transform: translateX(-50%); }
+.acc-badge { bottom: 70px; left: calc(50% + 40px); font-size: 26px; }
+.world-info { color: #ccc; font-size: 15px; margin-bottom: 20px; }
+
+.shop-section { width: 100%; max-width: 700px; margin-top: 10px; }
+.shop-title { font-size: 20px; font-weight: bold; color: #ff6ac1; margin: 20px 0 12px; }
+.shop-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.shop-item {
+  padding: 12px 16px; border-radius: 14px; min-width: 130px;
+  background: rgba(255,255,255,0.07); border: 2px solid rgba(124,106,255,0.4);
+  cursor: pointer; transition: all 0.25s; text-align: center;
+}
+.shop-item:hover { transform: translateY(-4px); border-color: #ff6ac1; background: rgba(255,106,193,0.15); }
+.shop-item.owned { border-color: #2ecc71; background: rgba(46,204,113,0.15); }
+.shop-item.equipped { border-color: #ffd93d; box-shadow: 0 0 18px rgba(255,217,61,0.5); }
+.shop-item .si-preview { font-size: 34px; margin-bottom: 6px; }
+.shop-item .si-name { font-size: 13px; font-weight: bold; }
+.shop-item .si-price { font-size: 12px; color: #ffd93d; margin-top: 4px; }
+.shop-item .si-price.owned-tag { color: #2ecc71; }
+
 .site-footer {
   text-align: center; padding: 15px; font-size: 13px; color: #666;
   background: rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.05);
@@ -393,12 +439,14 @@ body {
   .bug-visual { grid-template-columns: repeat(3, 45px); }
   .bug-cell { width: 45px; height: 45px; font-size: 20px; }
   .modal-content { padding: 20px; }
+  .world-stage { height: 260px; }
+  .world-robot { font-size: 70px; }
+  .code-line { font-size: 13px; }
 }
 </style>
 </head>
 <body>
 
-<!-- УНИВЕРСАЛЬНОЕ МОДАЛЬНОЕ ОКНО -->
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal()">×</button>
@@ -425,6 +473,9 @@ body {
     <button class="btn btn-easy" onclick="startGame('easy')">🟢 Лёгкий<br><small>7–10 лет</small></button>
     <button class="btn btn-hard" onclick="startGame('hard')">🔴 Сложный<br><small>11–14 лет</small></button>
   </div>
+  <div style="margin-top:20px;">
+    <button class="btn btn-world" onclick="openWorld()">🏠 Мир Робика</button>
+  </div>
   <div class="learn-strip">
     <div class="learn-strip-title">📘 Проверь себя — IT-викторина</div>
     <p class="learn-strip-sub">Выбери тему и ответь на вопрос. За правильный ответ — очки!</p>
@@ -445,6 +496,27 @@ body {
   <button class="btn btn-back" onclick="backToStart()">← На главную</button>
 </main>
 
+<!-- МИР РОБИКА -->
+<main class="screen" id="screen-world">
+  <div class="game-header">
+    <h2>🏠 Мир Робика</h2>
+    <div class="game-progress">⭐ <span id="world-stars">0</span></div>
+  </div>
+  <p class="world-info">Настрой Робика: выбери цвет корпуса и аксессуары. Покупай за звёзды, заработанные в играх!</p>
+  <div class="world-stage" id="world-stage">
+    <div class="world-robot" id="world-robot">🤖</div>
+  </div>
+  <div class="shop-section">
+    <div class="shop-title">🎨 Цвет корпуса</div>
+    <div class="shop-grid" id="shop-colors"></div>
+    <div class="shop-title">🎩 Аксессуары</div>
+    <div class="shop-grid" id="shop-accessories"></div>
+  </div>
+  <div class="game-buttons" style="margin-top:25px;">
+    <button class="btn btn-back" onclick="backToStart()">← На главную</button>
+  </div>
+</main>
+
 <!-- ИГРА 1 -->
 <main class="screen" id="screen-robot">
   <div class="game-header">
@@ -452,11 +524,13 @@ body {
     <div class="game-progress" id="robot-progress">Раунд 1 из 3</div>
   </div>
   <p id="robot-desc" class="game-desc">Нажми на деталь, чтобы поставить её в нужный слот.</p>
+  <div class="timer-text" id="robot-timer-text">⏱ 45 сек</div>
+  <div class="timer-bar"><div class="timer-fill" id="robot-timer-fill"></div></div>
   <div class="robot-area"><div class="robot-face" id="robot-face">🤖</div><div class="slots" id="robot-slots"></div></div>
   <div class="parts" id="robot-parts"></div>
   <div class="game-message" id="robot-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Ремонт', 'В этой игре тебе нужно собрать компьютер.<br><br>1. Нажимай на детали снизу.<br>2. Они будут вставать в нужные слоты.<br>3. Если поставил не туда — нажми на слот, чтобы убрать.<br>4. Собери все детали и нажми «Проверить».')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Ремонт', 'В этой игре тебе нужно собрать компьютер.<br><br>1. Нажимай на детали снизу.<br>2. Они будут вставать в нужные слоты.<br>3. Если поставил не туда — нажми на слот, чтобы убрать.<br>4. Собери все детали и нажми «Проверить».<br><br>⚠️ На сложном уровне есть таймер и хитрые ложные детали!')">❓ Как играть</button>
     <button class="btn" onclick="checkRobot()">✓ Проверить</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
@@ -510,7 +584,7 @@ body {
   <div class="code-block" id="bug-code"></div>
   <div class="game-message" id="bug-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Баг в коде', 'Робот выполняет код сверху вниз.<br><br>1. Посмотри на карту. Там есть робот (со стрелкой направления) 🤖, стены 🧱 и цель 🎯.<br>2. Прочитай подсказку под картой — что пошло не так.<br>3. Найди в коде строку, из-за которой робот ошибся.<br>4. Нажми на неё!')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Баг в коде', 'Это код на Python. Робот выполняет строки сверху вниз.<br><br>1. Посмотри на карту. Там есть робот (со стрелкой направления) 🤖, стены 🧱 и цель 🎯.<br>2. Прочитай подсказку под картой — что пошло не так.<br>3. Найди в коде строку с ошибкой (обрати внимание на отступы!).<br>4. Нажми на неё!')">❓ Как играть</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
@@ -544,7 +618,7 @@ body {
 <!-- ИГРА 7 -->
 <main class="screen" id="screen-cipher">
   <div class="game-header"><h2>🔤 Расшифруй слово</h2><div class="game-progress" id="cipher-progress">Шифр 1 из 3</div></div>
-  <p class="game-desc">Каждая буква сдвинута на 1 шаг вперёд по алфавиту.</p>
+  <p class="game-desc" id="cipher-desc">Каждая буква сдвинута на 1 шаг вперёд по алфавиту.</p>
   <div class="cipher-text" id="cipher-text"></div>
   <input type="text" class="cipher-input" id="cipher-input" placeholder="Введи слово">
   <div class="game-message" id="cipher-message"></div>
@@ -558,7 +632,7 @@ body {
 <footer class="site-footer"><span class="signature">DaskQuest</span> · © 2026 — Егорова Дарья</footer>
 
 <script>
-// Модальное окно
+/* ================= МОДАЛЬНОЕ ОКНО ================= */
 function showHelp(title, text) {
   document.getElementById('modal-title').textContent = '❓ ' + title;
   document.getElementById('modal-text').innerHTML = text;
@@ -567,8 +641,17 @@ function showHelp(title, text) {
 function closeModal() {
   document.getElementById('modal-overlay').classList.remove('show');
 }
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target.id === 'modal-overlay') closeModal();
+});
 
-const game = { difficulty: 'easy', score: 0, unlockedLevels: 7, completedLevels: [] };
+/* ================= СОСТОЯНИЕ ИГРЫ ================= */
+const game = {
+  difficulty: 'easy', score: 0, unlockedLevels: 7, completedLevels: [],
+  world: { color: 'default', accessories: [] } // сохранённые покупки
+};
+
+/* ================= ВИКТОРИНА ================= */
 const quizData = [
   { q: 'Для чего нужен процессор?', o: ['Для хранения фото', 'Для вычислений (мозг ПК)', 'Для вывода звука'], a: 1, fact: 'Процессор выполняет все вычисления в компьютере.' },
   { q: 'Что произойдёт с оперативной памятью при выключении?', o: ['Она очистится', 'Всё сохранится', 'Она станет больше'], a: 0, fact: 'Оперативная память хранит данные только пока ПК включен.' },
@@ -602,6 +685,7 @@ function answerQuiz(qIdx, optIdx) {
   document.getElementById('quiz-fact').classList.add('show');
 }
 
+/* ================= НАВИГАЦИЯ ================= */
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active'); window.scrollTo(0, 0);
@@ -610,9 +694,12 @@ function startGame(diff) {
   game.difficulty = diff; game.score = 0; game.unlockedLevels = 7; game.completedLevels = [];
   updateScore(); updateMap(); showScreen('screen-map');
 }
-function backToStart() { showScreen('screen-start'); }
-function backToMap() { updateMap(); showScreen('screen-map'); }
-function updateScore() { document.getElementById('header-score').textContent = '⭐ ' + game.score; }
+function backToStart() { stopRobotTimer(); showScreen('screen-start'); }
+function backToMap() { stopRobotTimer(); updateMap(); showScreen('screen-map'); }
+function updateScore() {
+  document.getElementById('header-score').textContent = '⭐ ' + game.score;
+  const w = document.getElementById('world-stars'); if (w) w.textContent = game.score;
+}
 function updateMap() {
   document.getElementById('map-difficulty').textContent = game.difficulty === 'easy' ? 'Лёгкий' : 'Сложный';
   const levels = [{ icon: '🔧', name: 'Ремонт' }, { icon: '🧭', name: 'Курьер' }, { icon: '🕵️', name: 'Взломщик' }, { icon: '🐛', name: 'Баг' }, { icon: '🧩', name: 'Пятнашки' }, { icon: '🧠', name: 'Память' }, { icon: '🔤', name: 'Шифр' }];
@@ -636,24 +723,207 @@ function shuffle(a) {
   const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr;
 }
 
-// ===== 1. РЕМОНТ =====
-let robot = { round: 1, totalRounds: 1, needed: [], placed: [], available: [] };
-function startRobotGame() { robot.round = 1; robot.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadRobotRound(); showScreen('screen-robot'); }
+/* ================= МИР РОБИКА ================= */
+const ROBOT_COLORS = [
+  { id: 'default', name: 'Классик', preview: '🤖', price: 0, filter: 'none' },
+  { id: 'gold', name: 'Золотой', preview: '🤖', price: 50, filter: 'hue-rotate(45deg) saturate(1.6) brightness(1.2)' },
+  { id: 'green', name: 'Зелёный', preview: '🤖', price: 40, filter: 'hue-rotate(90deg) saturate(1.4)' },
+  { id: 'pink', name: 'Розовый', preview: '🤖', price: 60, filter: 'hue-rotate(300deg) saturate(1.5) brightness(1.1)' },
+  { id: 'ice', name: 'Ледяной', preview: '🤖', price: 80, filter: 'hue-rotate(180deg) saturate(1.3) brightness(1.3)' }
+];
+const ROBOT_ACCESSORIES = [
+  { id: 'hat', name: 'Шляпа', preview: '🎩', price: 30, cls: 'acc-hat', emoji: '🎩' },
+  { id: 'glasses', name: 'Очки', preview: '🕶️', price: 35, cls: 'acc-glasses', emoji: '🕶️' },
+  { id: 'badge', name: 'Бейдж', preview: '🏅', price: 25, cls: 'acc-badge', emoji: '🏅' }
+];
+
+game.world.ownedColors = ['default'];
+game.world.ownedAccessories = [];
+
+function openWorld() {
+  updateScore();
+  document.getElementById('world-stars').textContent = game.score;
+  renderWorld();
+  renderShop();
+  showScreen('screen-world');
+}
+
+function renderWorld() {
+  const robotEl = document.getElementById('world-robot');
+  const colorObj = ROBOT_COLORS.find(c => c.id === game.world.color) || ROBOT_COLORS[0];
+  robotEl.style.filter = colorObj.filter;
+  // очищаем старые аксессуары
+  const stage = document.getElementById('world-stage');
+  stage.querySelectorAll('.world-accessory').forEach(el => el.remove());
+  game.world.accessories.forEach(id => {
+    const acc = ROBOT_ACCESSORIES.find(a => a.id === id);
+    if (!acc) return;
+    const el = document.createElement('div');
+    el.className = 'world-accessory ' + acc.cls;
+    el.textContent = acc.emoji;
+    stage.appendChild(el);
+  });
+}
+
+function renderShop() {
+  const colorsEl = document.getElementById('shop-colors');
+  colorsEl.innerHTML = ROBOT_COLORS.map(c => {
+    const owned = game.world.ownedColors.includes(c.id);
+    const equipped = game.world.color === c.id;
+    return `<div class="shop-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}" onclick="buyColor('${c.id}')">
+      <div class="si-preview" style="filter:${c.filter}">${c.preview}</div>
+      <div class="si-name">${c.name}</div>
+      <div class="si-price ${owned ? 'owned-tag' : ''}">${owned ? (equipped ? '✓ Надет' : 'Куплено') : '⭐ ' + c.price}</div>
+    </div>`;
+  }).join('');
+
+  const accEl = document.getElementById('shop-accessories');
+  accEl.innerHTML = ROBOT_ACCESSORIES.map(a => {
+    const owned = game.world.ownedAccessories.includes(a.id);
+    const equipped = game.world.accessories.includes(a.id);
+    return `<div class="shop-item ${owned ? 'owned' : ''} ${equipped ? 'equipped' : ''}" onclick="buyAccessory('${a.id}')">
+      <div class="si-preview">${a.preview}</div>
+      <div class="si-name">${a.name}</div>
+      <div class="si-price ${owned ? 'owned-tag' : ''}">${owned ? (equipped ? '✓ Надет' : 'Надеть') : '⭐ ' + a.price}</div>
+    </div>`;
+  }).join('');
+}
+
+function buyColor(id) {
+  const color = ROBOT_COLORS.find(c => c.id === id);
+  if (!game.world.ownedColors.includes(id)) {
+    if (game.score < color.price) { alert('Не хватает звёзд! Заработай ещё ⭐'); return; }
+    game.score -= color.price; game.world.ownedColors.push(id); updateScore();
+  }
+  game.world.color = id;
+  renderWorld(); renderShop();
+  document.getElementById('world-robot').classList.add('celebrate');
+  setTimeout(() => document.getElementById('world-robot').classList.remove('celebrate'), 1200);
+}
+
+function buyAccessory(id) {
+  const acc = ROBOT_ACCESSORIES.find(a => a.id === id);
+  if (!game.world.ownedAccessories.includes(id)) {
+    if (game.score < acc.price) { alert('Не хватает звёзд! Заработай ещё ⭐'); return; }
+    game.score -= acc.price; game.world.ownedAccessories.push(id); updateScore();
+  }
+  // toggle: надеть/снять
+  if (game.world.accessories.includes(id)) {
+    game.world.accessories = game.world.accessories.filter(x => x !== id);
+  } else {
+    game.world.accessories.push(id);
+  }
+  renderWorld(); renderShop();
+  document.getElementById('world-robot').classList.add('celebrate');
+  setTimeout(() => document.getElementById('world-robot').classList.remove('celebrate'), 1200);
+}
+
+/* ================= 1. РЕМОНТ (с таймером и хитрыми деталями) ================= */
+let robot = { round: 1, totalRounds: 1, needed: [], placed: [], available: [], timer: null, timeLeft: 0, timeLimit: 0 };
+
+function startRobotGame() {
+  robot.round = 1;
+  robot.totalRounds = game.difficulty === 'easy' ? 1 : 3;
+  loadRobotRound();
+  showScreen('screen-robot');
+}
+
 function loadRobotRound() {
+  stopRobotTimer();
   robot.placed = [];
+  robot.timeLimit = game.difficulty === 'easy' ? 0 : [45, 40, 35][robot.round - 1];
+  robot.timeLeft = robot.timeLimit;
+
   if (game.difficulty === 'easy') {
     robot.needed = [{ id: 'cpu', name: '🧠 Процессор' }, { id: 'ram', name: '💾 Память' }, { id: 'bat', name: '🔋 Батарея' }];
-    robot.available = [...robot.needed]; document.getElementById('robot-desc').textContent = 'Собери все 3 детали.';
+    robot.available = [...robot.needed];
+    document.getElementById('robot-desc').textContent = 'Собери все 3 детали. Нажми «Проверить», когда всё готово.';
+    document.getElementById('robot-timer-text').style.display = 'none';
+    document.getElementById('robot-timer-fill').parentElement.style.display = 'none';
   } else {
     const rounds = [
-      { needed: [{ id: 'cpu', name: '🧠 Процессор' }, { id: 'cool', name: '❄️ Кулер' }, { id: 'mb', name: '🔌 Материнка' }], fake: [{ id: 'fake1', name: '🍕 Пицца', fake: true }], desc: 'Собери «мозг» — процессор, кулер и материнку.' },
-      { needed: [{ id: 'bat', name: '🔋 Батарея 12V' }, { id: 'ram', name: '💾 Память' }, { id: 'gpu', name: '🎮 Видеокарта' }], fake: [{ id: 'bat5', name: '🔋 Батарея 5V', fake: true }], desc: 'Выбери правильную батарею — 12V!' },
-      { needed: [{ id: 'screen', name: '📺 Экран' }, { id: 'keyb', name: '⌨️ Клавиатура' }, { id: 'mouse', name: '🖱️ Мышь' }], fake: [{ id: 'fake4', name: '🎈 Шарик', fake: true }], desc: 'Подключи устройства ввода-вывода.' }
+      {
+        needed: [
+          { id: 'cpu', name: '🧠 Процессор' },
+          { id: 'cool', name: '❄️ Кулер' },
+          { id: 'mb', name: '🔌 Материнка' },
+          { id: 'ram', name: '💾 Память' }
+        ],
+        fake: [
+          { id: 'fake1', name: '🍕 Пицца', fake: true },
+          { id: 'fake2', name: '🧊 Кубик льда', fake: true }
+        ],
+        desc: 'Собери «мозг»: процессор, кулер, материнку и память. Осторожно — есть ложные детали!'
+      },
+      {
+        needed: [
+          { id: 'bat', name: '🔋 Батарея 12V' },
+          { id: 'ram', name: '💾 Память' },
+          { id: 'gpu', name: '🎮 Видеокарта' },
+          { id: 'ssd', name: '💽 SSD-диск' },
+          { id: 'fan', name: '🌀 Вентилятор' }
+        ],
+        fake: [
+          { id: 'bat5', name: '🔋 Батарея 5V', fake: true },
+          { id: 'fake3', name: '🍪 Печенье', fake: true }
+        ],
+        desc: 'Собери систему питания и хранения. Выбери правильную батарею — 12V!'
+      },
+      {
+        needed: [
+          { id: 'screen', name: '📺 Экран' },
+          { id: 'keyb', name: '⌨️ Клавиатура' },
+          { id: 'mouse', name: '🖱️ Мышь' },
+          { id: 'usb', name: '🔌 USB-хаб' },
+          { id: 'cam', name: '📷 Веб-камера' },
+          { id: 'spk', name: '🔊 Колонки' }
+        ],
+        fake: [
+          { id: 'fake4', name: '🎈 Шарик', fake: true },
+          { id: 'fake5', name: '🍩 Пончик', fake: true },
+          { id: 'fake6', name: '🪁 Змей', fake: true }
+        ],
+        desc: 'Подключи все устройства ввода-вывода. Тут много ложных деталей!'
+      }
     ];
-    const r = rounds[robot.round - 1]; robot.needed = r.needed; robot.available = shuffle([...r.needed, ...r.fake]); document.getElementById('robot-desc').textContent = r.desc;
+    const r = rounds[robot.round - 1];
+    robot.needed = r.needed;
+    robot.available = shuffle([...r.needed, ...r.fake]);
+    document.getElementById('robot-desc').textContent = r.desc;
+    document.getElementById('robot-timer-text').style.display = 'block';
+    document.getElementById('robot-timer-fill').parentElement.style.display = 'block';
   }
-  document.getElementById('robot-progress').textContent = `Раунд ${robot.round} из ${robot.totalRounds}`; renderRobotSlots(); renderRobotParts(); setRobotMessage('', '');
+
+  document.getElementById('robot-progress').textContent = `Раунд ${robot.round} из ${robot.totalRounds}`;
+  renderRobotSlots(); renderRobotParts(); setRobotMessage('', '');
+
+  if (game.difficulty === 'hard') startRobotTimer();
 }
+
+function startRobotTimer() {
+  updateRobotTimerVisual();
+  robot.timer = setInterval(() => {
+    robot.timeLeft--;
+    updateRobotTimerVisual();
+    if (robot.timeLeft <= 0) {
+      stopRobotTimer();
+      setRobotMessage('⏰ Время вышло! Раунд не засчитан.', 'err');
+      document.getElementById('robot-face').classList.add('sad');
+      setTimeout(() => {
+        document.getElementById('robot-face').classList.remove('sad');
+        if (robot.round < robot.totalRounds) { robot.round++; loadRobotRound(); }
+        else { backToMap(); }
+      }, 1800);
+    }
+  }, 1000);
+}
+function stopRobotTimer() { if (robot.timer) { clearInterval(robot.timer); robot.timer = null; } }
+function updateRobotTimerVisual() {
+  const pct = robot.timeLimit > 0 ? Math.max(0, (robot.timeLeft / robot.timeLimit) * 100) : 100;
+  document.getElementById('robot-timer-fill').style.width = pct + '%';
+  document.getElementById('robot-timer-text').textContent = '⏱ ' + robot.timeLeft + ' сек';
+}
+
 function renderRobotSlots() {
   document.getElementById('robot-slots').innerHTML = robot.needed.map(p => `<div class="slot ${robot.placed.includes(p.id) ? 'filled' : ''}" onclick="removeFromSlot('${p.id}')">${robot.placed.includes(p.id) ? '✓ ' + p.name : p.name}<small>${robot.placed.includes(p.id) ? 'стоит' : 'пусто'}</small></div>`).join('');
 }
@@ -661,20 +931,40 @@ function renderRobotParts() {
   document.getElementById('robot-parts').innerHTML = robot.available.map(p => `<div class="part ${p.fake ? 'fake' : ''} ${robot.placed.includes(p.id) ? 'used' : ''}" onclick="placePart('${p.id}', '${p.name}', ${!!p.fake})">${p.name}</div>`).join('');
 }
 function placePart(id, name, isFake) {
-  if (isFake) { game.score = Math.max(0, game.score - 2); updateScore(); setRobotMessage('❌ Не деталь! −2', 'err'); return; }
-  if (!robot.needed.find(p => p.id === id)) { setRobotMessage('🤔 Не нужна.', 'info'); return; }
+  if (isFake) {
+    game.score = Math.max(0, game.score - 2); updateScore();
+    setRobotMessage('❌ Это не деталь! −2 ⭐', 'err');
+    document.getElementById('robot-face').classList.add('sad');
+    setTimeout(() => document.getElementById('robot-face').classList.remove('sad'), 600);
+    return;
+  }
+  if (!robot.needed.find(p => p.id === id)) { setRobotMessage('🤔 Эта деталь не нужна.', 'info'); return; }
   if (robot.placed.includes(id)) return;
-  robot.placed.push(id); renderRobotSlots(); renderRobotParts(); setRobotMessage('✓ Поставили', 'ok');
+  robot.placed.push(id); renderRobotSlots(); renderRobotParts();
+  setRobotMessage('✓ Поставили', 'ok');
 }
-function removeFromSlot(id) { robot.placed = robot.placed.filter(x => x !== id); renderRobotSlots(); renderRobotParts(); }
+function removeFromSlot(id) {
+  robot.placed = robot.placed.filter(x => x !== id);
+  renderRobotSlots(); renderRobotParts();
+}
 function checkRobot() {
-  if (!robot.needed.every(p => robot.placed.includes(p.id))) { setRobotMessage('❌ Не все детали!', 'err'); return; }
-  const points = game.difficulty === 'easy' ? 10 : 15; game.score += points; updateScore(); setRobotMessage(`✅ Раунд пройден! +${points}`, 'ok');
-  setTimeout(() => { if (robot.round < robot.totalRounds) { robot.round++; loadRobotRound(); } else { finishLevel(1); } }, 1500);
+  if (!robot.needed.every(p => robot.placed.includes(p.id))) {
+    setRobotMessage('❌ Не все детали на месте!', 'err'); return;
+  }
+  stopRobotTimer();
+  const points = game.difficulty === 'easy' ? 10 : 15;
+  game.score += points; updateScore();
+  setRobotMessage(`✅ Раунд пройден! +${points} ⭐`, 'ok');
+  document.getElementById('robot-face').classList.add('happy');
+  setTimeout(() => {
+    document.getElementById('robot-face').classList.remove('happy');
+    if (robot.round < robot.totalRounds) { robot.round++; loadRobotRound(); }
+    else { finishLevel(1); }
+  }, 1500);
 }
 function setRobotMessage(text, type) { const el = document.getElementById('robot-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 2. КУРЬЕР =====
+/* ================= 2. КУРЬЕР ================= */
 let courier = { size: 3, robot: {x:0,y:0}, start: {x:0,y:0}, goal: {x:2,y:2}, walls: [], commands: [], maxCommands: 6, level: 1, totalLevels: 1 };
 function startCourierGame() { courier.level = 1; courier.totalLevels = game.difficulty === 'easy' ? 1 : 3; loadCourierLevel(); showScreen('screen-courier'); }
 function loadCourierLevel() {
@@ -715,7 +1005,7 @@ function runProgram() {
       courier.robot = {x, y}; renderCourierBoard();
       if (crashed) setCourierMessage('💥 Врезался!', 'err');
       else if (x === courier.goal.x && y === courier.goal.y) {
-        const points = game.difficulty === 'easy' ? 10 : 15; game.score += points; updateScore(); setCourierMessage(`✅ Дошёл! +${points}`, 'ok');
+        const points = game.difficulty === 'easy' ? 10 : 15; game.score += points; updateScore(); setCourierMessage(`✅ Дошёл! +${points} ⭐`, 'ok');
         setTimeout(() => { if (courier.level < courier.totalLevels) { courier.level++; loadCourierLevel(); } else finishLevel(2); }, 1500);
       } else setCourierMessage('🤔 Не дошёл.', 'info');
     }
@@ -723,7 +1013,7 @@ function runProgram() {
 }
 function setCourierMessage(text, type) { const el = document.getElementById('courier-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 3. ВЗЛОМЩИК =====
+/* ================= 3. ВЗЛОМЩИК ================= */
 let hacker = { secret: [], attempts: [], maxAttempts: 8 };
 function startHackerGame() {
   hacker.secret = []; for (let i = 0; i < 4; i++) hacker.secret.push(Math.floor(Math.random() * 10));
@@ -741,7 +1031,7 @@ function checkHackerCode() {
   for (let i = 0; i < 4; i++) { if (guessCopy[i] === null) continue; const idx = secretCopy.indexOf(guessCopy[i]); if (idx !== -1) { result[i] = 'yellow'; secretCopy[idx] = null; } else result[i] = 'gray'; }
   hacker.attempts.push({ guess: [...guess], result: [...result] }); renderHackerAttempts();
   if (result.every(r => r === 'green')) {
-    const points = game.difficulty === 'easy' ? 20 : 30; game.score += points; updateScore(); setHackerMessage(`🎉 Взломан! +${points}`, 'ok'); document.querySelectorAll('.code-input-box').forEach(inp => inp.disabled = true); setTimeout(() => finishLevel(3), 2000); return;
+    const points = game.difficulty === 'easy' ? 20 : 30; game.score += points; updateScore(); setHackerMessage(`🎉 Взломан! +${points} ⭐`, 'ok'); document.querySelectorAll('.code-input-box').forEach(inp => inp.disabled = true); setTimeout(() => finishLevel(3), 2000); return;
   }
   if (hacker.attempts.length >= hacker.maxAttempts) { setHackerMessage(`💥 Конец! Код: ${hacker.secret.join('')}`, 'err'); document.querySelectorAll('.code-input-box').forEach(inp => inp.disabled = true); setTimeout(() => startHackerGame(), 3000); return; }
   document.getElementById('hacker-progress').textContent = `Попытка ${hacker.attempts.length + 1} из ${hacker.maxAttempts}`; setHackerMessage('Ещё раз!', 'info'); document.querySelectorAll('.code-input-box').forEach(inp => inp.value = ''); document.querySelector('.code-input-box[data-i="0"]').focus();
@@ -749,57 +1039,208 @@ function checkHackerCode() {
 function renderHackerAttempts() { document.getElementById('hacker-attempts').innerHTML = hacker.attempts.map(att => `<div class="attempt-row">${att.guess.map((d, i) => `<div class="attempt-digit ${att.result[i]}">${d}</div>`).join('')}</div>`).join(''); }
 function setHackerMessage(text, type) { const el = document.getElementById('hacker-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 4. БАГ (ОБНОВЛЕННЫЙ) =====
+/* ================= 4. БАГ В КОДЕ (Python-стиль) ================= */
 let bug = { round: 1, totalRounds: 3 };
-function startBugGame() { bug.round = 1; bug.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadBugRound(); showScreen('screen-bug'); }
+
+function startBugGame() {
+  bug.round = 1;
+  bug.totalRounds = game.difficulty === 'easy' ? 1 : 3;
+  loadBugRound();
+  showScreen('screen-bug');
+}
 
 function loadBugRound() {
   document.getElementById('bug-progress').textContent = `Баг ${bug.round} из ${bug.totalRounds}`;
-  let lines, bugIndex, visualHTML, hintText;
+  let visualHTML, hintText, lines, bugIndex;
 
   if (bug.round === 1) {
-    hintText = 'Робот смотрит вверх ⬆️. Цель 🎯 находится справа. Робот повернул налево и врезался. Какая команда должна быть вместо «поверни налево»?';
+    hintText = 'Робот смотрит вверх ⬆️. Цель 🎯 — справа. Робот повернул налево и врезался в стену. Какая команда должна быть вместо «поверни налево»?';
     visualHTML = `
       <div class="bug-cell"></div><div class="bug-cell goal">🎯</div><div class="bug-cell wall">🧱</div>
       <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
       <div class="bug-cell robot">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
     `;
-    lines = ['шаг вперёд', 'шаг вперёд', 'поверни налево', 'шаг вперёд', 'скажи «Готово!»'];
-    bugIndex = 2;
+    lines = [
+      { text: 'robot.forward()', indent: 0, correct: false },
+      { text: 'robot.forward()', indent: 0, correct: false },
+      { text: 'robot.turn_left()   # ← ошибка здесь', indent: 0, correct: true },
+      { text: 'robot.forward()', indent: 0, correct: false },
+      { text: 'print("Готово!")', indent: 0, correct: false }
+    ];
   } else if (bug.round === 2) {
-    hintText = 'Робот должен посчитать от 1 до 3. Но он выводит числа на экран дважды. Найди лишнюю команду.';
-    visualHTML = `<div style="font-size:30px; padding: 20px;">1, 1, 2, 2, 3, 3</div>`;
-    lines = ['счёт = 0', 'пока счёт < 3:', '   счёт = счёт + 1', '   скажи счёт', '   скажи счёт', 'скажи «Готово!»'];
-    bugIndex = 4;
+    hintText = 'Робот должен посчитать от 1 до 3, но выводит каждое число дважды. Найди лишнюю команду внутри цикла (следи за отступом!).';
+    visualHTML = `<div style="font-size:30px; padding: 20px; color:#ffd93d;">Вывод: 1, 1, 2, 2, 3, 3</div>`;
+    lines = [
+      { text: 'count = 0', indent: 0, correct: false },
+      { text: 'while count < 3:', indent: 0, correct: false },
+      { text: 'count = count + 1', indent: 1, correct: false },
+      { text: 'print(count)', indent: 1, correct: false },
+      { text: 'print(count)   # ← лишняя строка', indent: 1, correct: true },
+      { text: 'print("Готово!")', indent: 0, correct: false }
+    ];
   } else {
-    hintText = 'Робот должен идти, ПОКА НЕ встретит стену. Но он стоит на месте. Ошибка в условии цикла.';
+    hintText = 'Робот должен идти, ПОКА НЕ встретит стену. Но он стоит на месте. Ошибка в условии цикла while.';
     visualHTML = `
       <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell"></div>
       <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell"></div>
       <div class="bug-cell robot">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
     `;
-    lines = ['пока впереди стена:', '   шаг вперёд', 'скажи «Стена!»'];
-    bugIndex = 0;
+    lines = [
+      { text: 'while robot.front_is_wall():   # ← ошибка: должно быть not', indent: 0, correct: true },
+      { text: 'robot.forward()', indent: 1, correct: false },
+      { text: 'print("Стена!")', indent: 0, correct: false }
+    ];
   }
 
   bug.bugIndex = bugIndex;
   document.getElementById('bug-hint').textContent = '💡 ' + hintText;
   document.getElementById('bug-visual').innerHTML = visualHTML;
-  document.getElementById('bug-code').innerHTML = lines.map((line, i) => `<div class="code-line" data-i="${i}" onclick="chooseBugLine(${i})">${line}</div>`).join('');
+
+  // рендер Python-кода с нумерацией строк и отступами
+  const codeEl = document.getElementById('bug-code');
+  codeEl.innerHTML = lines.map((line, i) => {
+    const indentStr = '<span class="indent"></span>'.repeat(line.indent);
+    let text = line.text
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\b(while|not|print)\b/g, '<span class="kw">$1</span>')
+      .replace(/\b(\d+)\b/g, '<span class="num">$1</span>')
+      .replace(/(&quot;[^&]*?&quot;|"[^"]*?")/g, '<span class="str">$1</span>')
+      .replace(/(#.*)$/g, '<span class="cmt">$1</span>');
+    return `<div class="code-line" data-i="${i}" onclick="chooseBugLine(${i})">
+      <span class="line-num">${i + 1}</span>
+      <span class="line-text">${indentStr}${text}</span>
+    </div>`;
+  }).join('');
+
   setBugMessage('', '');
 }
 
 function chooseBugLine(i) {
   const line = document.querySelector(`.code-line[data-i="${i}"]`);
-  if (line.classList.contains('correct') || line.classList.contains('wrong')) return;
-  if (i === bug.bugIndex) {
-    line.classList.add('correct'); const points = game.difficulty === 'easy' ? 10 : 15; game.score += points; updateScore(); setBugMessage(`✅ Верно! +${points}`, 'ok');
-    setTimeout(() => { if (bug.round < bug.totalRounds) { bug.round++; loadBugRound(); } else finishLevel(4); }, 2000);
-  } else { line.classList.add('wrong'); setBugMessage('❌ Это правильная строка!', 'err'); }
+  if (!line || line.classList.contains('correct') || line.classList.contains('wrong')) return;
+  const data = bugLinesCache[i];
+  if (data && data.correct) {
+    line.classList.add('correct');
+    const points = game.difficulty === 'easy' ? 10 : 15;
+    game.score += points; updateScore();
+    setBugMessage(`✅ Верно! +${points} ⭐`, 'ok');
+    setTimeout(() => {
+      if (bug.round < bug.totalRounds) { bug.round++; loadBugRound(); }
+      else finishLevel(4);
+    }, 2000);
+  } else {
+    line.classList.add('wrong');
+    setBugMessage('❌ Это правильная строка!', 'err');
+  }
 }
+
+// кэш строк текущего раунда (чтобы знать, какая правильная)
+let bugLinesCache = [];
+const _origLoadBugRound = loadBugRound;
+loadBugRound = function() {
+  // повторяем логику, но сохраняем строки в кэш
+  // проще: перехватить через глобальную переменную из _origLoadBugRound
+  _origLoadBugRound();
+  // восстановим bugLinesCache по bug.bugIndex
+  // (в _origLoadBugRound мы уже записали lines в DOM, но не сохранили)
+  // поэтому перезапишем кэш на основе данных из DOM нельзя — сохраним в самом _origLoadBugRound
+};
+
+// правильная реализация: модифицируем loadBugRound, чтобы он заполнял bugLinesCache
+function loadBugRoundFixed() {
+  // дублируем код loadBugRound, но с сохранением lines
+  document.getElementById('bug-progress').textContent = `Баг ${bug.round} из ${bug.totalRounds}`;
+  let visualHTML, hintText, lines, bugIndex;
+
+  if (bug.round === 1) {
+    hintText = 'Робот смотрит вверх ⬆️. Цель 🎯 — справа. Робот повернул налево и врезался в стену. Какая команда должна быть вместо «поверни налево»?';
+    visualHTML = `
+      <div class="bug-cell"></div><div class="bug-cell goal">🎯</div><div class="bug-cell wall">🧱</div>
+      <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
+      <div class="bug-cell robot">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
+    `;
+    lines = [
+      { text: 'robot.forward()', indent: 0, correct: false },
+      { text: 'robot.forward()', indent: 0, correct: false },
+      { text: 'robot.turn_left()   # ← ошибка здесь', indent: 0, correct: true },
+      { text: 'robot.forward()', indent: 0, correct: false },
+      { text: 'print("Готово!")', indent: 0, correct: false }
+    ];
+  } else if (bug.round === 2) {
+    hintText = 'Робот должен посчитать от 1 до 3, но выводит каждое число дважды. Найди лишнюю команду внутри цикла (следи за отступом!).';
+    visualHTML = `<div style="font-size:30px; padding: 20px; color:#ffd93d;">Вывод: 1, 1, 2, 2, 3, 3</div>`;
+    lines = [
+      { text: 'count = 0', indent: 0, correct: false },
+      { text: 'while count < 3:', indent: 0, correct: false },
+      { text: 'count = count + 1', indent: 1, correct: false },
+      { text: 'print(count)', indent: 1, correct: false },
+      { text: 'print(count)   # ← лишняя строка', indent: 1, correct: true },
+      { text: 'print("Готово!")', indent: 0, correct: false }
+    ];
+  } else {
+    hintText = 'Робот должен идти, ПОКА НЕ встретит стену. Но он стоит на месте. Ошибка в условии цикла while.';
+    visualHTML = `
+      <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell"></div>
+      <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell"></div>
+      <div class="bug-cell robot">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
+    `;
+    lines = [
+      { text: 'while robot.front_is_wall():   # ← ошибка: нужно not', indent: 0, correct: true },
+      { text: 'robot.forward()', indent: 1, correct: false },
+      { text: 'print("Стена!")', indent: 0, correct: false }
+    ];
+  }
+
+  bugLinesCache = lines;
+  bug.bugIndex = lines.findIndex(l => l.correct);
+
+  document.getElementById('bug-hint').textContent = '💡 ' + hintText;
+  document.getElementById('bug-visual').innerHTML = visualHTML;
+
+  const codeEl = document.getElementById('bug-code');
+  codeEl.innerHTML = lines.map((line, i) => {
+    const indentStr = '<span class="indent"></span>'.repeat(line.indent);
+    let text = line.text
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\b(while|not|print)\b/g, '<span class="kw">$1</span>')
+      .replace(/\b(\d+)\b/g, '<span class="num">$1</span>')
+      .replace(/(&quot;[^&]*?&quot;|"[^"]*?")/g, '<span class="str">$1</span>')
+      .replace(/(#.*)$/g, '<span class="cmt">$1</span>');
+    return `<div class="code-line" data-i="${i}" onclick="chooseBugLine(${i})">
+      <span class="line-num">${i + 1}</span>
+      <span class="line-text">${indentStr}${text}</span>
+    </div>`;
+  }).join('');
+
+  setBugMessage('', '');
+}
+
+// заменяем функции
+loadBugRound = loadBugRoundFixed;
+
+function chooseBugLineFixed(i) {
+  const line = document.querySelector(`.code-line[data-i="${i}"]`);
+  if (!line || line.classList.contains('correct') || line.classList.contains('wrong')) return;
+  const data = bugLinesCache[i];
+  if (data && data.correct) {
+    line.classList.add('correct');
+    const points = game.difficulty === 'easy' ? 10 : 15;
+    game.score += points; updateScore();
+    setBugMessage(`✅ Верно! +${points} ⭐`, 'ok');
+    setTimeout(() => {
+      if (bug.round < bug.totalRounds) { bug.round++; loadBugRound(); }
+      else finishLevel(4);
+    }, 2000);
+  } else {
+    line.classList.add('wrong');
+    setBugMessage('❌ Это правильная строка!', 'err');
+  }
+}
+chooseBugLine = chooseBugLineFixed;
+
 function setBugMessage(text, type) { const el = document.getElementById('bug-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 5. ПАЗЛ =====
+/* ================= 5. ПАЗЛ ================= */
 let puzzle = { board: [], moves: 0 };
 function startPuzzleGame() {
   puzzle.board = [1,2,3,4,5,6,7,8,0];
@@ -823,10 +1264,10 @@ function movePuzzle(idx) {
   if (idx + 1 === emptyIdx && Math.floor(idx/3) === Math.floor(emptyIdx/3)) valid = true;
   if (valid) { puzzle.board[emptyIdx] = puzzle.board[idx]; puzzle.board[idx] = 0; puzzle.moves++; renderPuzzle(); checkPuzzleWin(); }
 }
-function checkPuzzleWin() { if (puzzle.board.every((val, i) => val === (i + 1) % 9)) { game.score += 25; updateScore(); setPuzzleMessage('🎉 Собрано! +25', 'ok'); setTimeout(() => finishLevel(5), 2000); } }
+function checkPuzzleWin() { if (puzzle.board.every((val, i) => val === (i + 1) % 9)) { game.score += 25; updateScore(); setPuzzleMessage('🎉 Собрано! +25 ⭐', 'ok'); setTimeout(() => finishLevel(5), 2000); } }
 function setPuzzleMessage(text, type) { const el = document.getElementById('puzzle-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 6. ПАМЯТЬ =====
+/* ================= 6. ПАМЯТЬ ================= */
 let memory = { cards: [], flipped: [], matched: 0, pairs: 4, lock: false };
 function startMemoryGame() {
   memory.pairs = game.difficulty === 'easy' ? 4 : 6; let emojis = ['💻', '🖥️', '💾', '⌨️', '🖱️', '🖨️'].slice(0, memory.pairs);
@@ -846,11 +1287,11 @@ function checkMemory() {
   const [i1, i2] = memory.flipped;
   if (memory.cards[i1] === memory.cards[i2]) { memory.cards[i1] = null; memory.cards[i2] = null; memory.matched++; }
   memory.flipped = []; memory.lock = false; renderMemory();
-  if (memory.matched === memory.pairs) { const points = game.difficulty === 'easy' ? 15 : 25; game.score += points; updateScore(); setMemoryMessage(`🎉 Победа! +${points}`, 'ok'); setTimeout(() => finishLevel(6), 2000); }
+  if (memory.matched === memory.pairs) { const points = game.difficulty === 'easy' ? 15 : 25; game.score += points; updateScore(); setMemoryMessage(`🎉 Победа! +${points} ⭐`, 'ok'); setTimeout(() => finishLevel(6), 2000); }
 }
 function setMemoryMessage(text, type) { const el = document.getElementById('memory-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 7. ШИФР =====
+/* ================= 7. ШИФР ================= */
 let cipher = { round: 1, totalRounds: 1, word: '', encoded: '' };
 function startCipherGame() { cipher.round = 1; cipher.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadCipherRound(); showScreen('screen-cipher'); }
 function loadCipherRound() {
@@ -859,19 +1300,21 @@ function loadCipherRound() {
   const item = words[(cipher.round - 1) % words.length]; cipher.word = item.w; const alphabet = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
   cipher.encoded = item.w.split('').map(char => alphabet[(alphabet.indexOf(char) + 1) % alphabet.length]).join('');
   document.getElementById('cipher-text').textContent = cipher.encoded; document.getElementById('cipher-input').value = '';
-  document.getElementById('game-desc').textContent = `Подсказка: это слово означает "${item.d}"`; setCipherMessage('', '');
+  document.getElementById('cipher-desc').textContent = `Подсказка: это слово означает "${item.d}". Каждая буква сдвинута на 1 вперёд.`;
+  setCipherMessage('', '');
 }
 function checkCipher() {
   const input = document.getElementById('cipher-input').value.toUpperCase().trim();
   if (input === cipher.word) {
-    const points = game.difficulty === 'easy' ? 15 : 25; game.score += points; updateScore(); setCipherMessage(`✅ Верно! +${points}`, 'ok');
+    const points = game.difficulty === 'easy' ? 15 : 25; game.score += points; updateScore(); setCipherMessage(`✅ Верно! +${points} ⭐`, 'ok');
     setTimeout(() => { if (cipher.round < cipher.totalRounds) { cipher.round++; loadCipherRound(); } else finishLevel(7); }, 1500);
   } else setCipherMessage('❌ Неправильно!', 'err');
 }
 function setCipherMessage(text, type) { const el = document.getElementById('cipher-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// Инициализация
+/* ================= ИНИЦИАЛИЗАЦИЯ ================= */
 renderLearnChips();
+updateScore();
 console.log('%c DaskQuest %c by Dask ', 'background:#7c6aff;color:#fff;font-weight:bold;padding:4px 8px;border-radius:4px 0 0 4px;', 'background:#24243e;color:#7c6aff;font-style:italic;padding:4px 8px;border-radius:0 4px 4px 0;');
 </script>
 </body>
