@@ -36,7 +36,6 @@ body {
 }
 .author-signature b { color: #7c6aff; font-style: italic; font-size: 16px; }
 
-/* МОДАЛЬНОЕ ОКНО */
 .modal-overlay {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
@@ -59,8 +58,6 @@ body {
 .modal-close:hover { color: #fff; }
 .modal-title { font-size: 22px; color: #7c6aff; margin-bottom: 15px; font-weight: bold; }
 .modal-text { font-size: 15px; color: #ccc; line-height: 1.6; margin-bottom: 10px; }
-.modal-text ul { margin-left: 20px; margin-top: 5px; }
-.modal-text li { margin-bottom: 5px; }
 
 .screen {
   display: none; flex: 1; padding: 30px 20px;
@@ -101,7 +98,6 @@ body {
 .btn-help:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(255,217,61,0.6); }
 
 .difficulty-choice { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-
 .author-block {
   margin-top: 50px; padding-top: 20px;
   border-top: 1px solid rgba(255,255,255,0.1);
@@ -109,7 +105,6 @@ body {
 }
 .author-block b { color: #fff; font-size: 16px; letter-spacing: 1px; }
 
-/* ОБУЧЕНИЕ */
 .learn-strip {
   margin-top: 30px; padding: 20px;
   background: rgba(124,106,255,0.08);
@@ -130,7 +125,6 @@ body {
 }
 .learn-chip:hover { background: rgba(124,106,255,0.3); border-color: #7c6aff; transform: translateY(-3px); }
 .learn-chip.active { background: linear-gradient(135deg, #7c6aff, #5d4fd6); border-color: #7c6aff; }
-
 .quiz-display {
   margin-top: 15px; padding: 20px;
   background: rgba(0,0,0,0.25); border-radius: 15px;
@@ -155,7 +149,6 @@ body {
 }
 .quiz-fact.show { display: block; animation: fadeIn 0.3s ease; }
 
-/* КАРТА — УВЕЛИЧЕННЫЙ РАЗМЕР */
 .map-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -192,10 +185,6 @@ body {
 /* РЕМОНТ */
 .robot-area { display: flex; flex-direction: column; align-items: center; gap: 20px; margin-bottom: 25px; width: 100%; }
 .robot-face { font-size: 80px; transition: transform 0.3s; }
-.robot-face.happy { animation: bounce 0.5s ease 2; }
-.robot-face.sad { animation: shake 0.5s ease; }
-@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
-@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-10px);} 75%{transform:translateX(10px);} }
 .slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .slot {
   min-width: 130px; padding: 15px 10px; border-radius: 12px;
@@ -292,13 +281,11 @@ body {
 }
 .bug-cell.robot.dir-right::after { content: '➡️'; top: 50%; right: -15px; transform: translateY(-50%); }
 .bug-cell.robot.dir-left::after { content: '⬅️'; top: 50%; left: -15px; transform: translateY(-50%); }
-
 .bug-hint {
   font-size: 14px; color: #ffd93d; margin-bottom: 15px;
   padding: 10px; background: rgba(255,217,61,0.1);
   border-radius: 10px; border: 1px dashed rgba(255,217,61,0.4);
 }
-
 .code-block {
   background: rgba(0,0,0,0.5); border-radius: 15px; padding: 20px;
   margin: 0 auto 20px; max-width: 500px; border: 2px solid rgba(124,106,255,0.4);
@@ -312,6 +299,23 @@ body {
 .code-line:hover { background: rgba(124,106,255,0.3); border-color: #7c6aff; }
 .code-line.correct { background: rgba(46,204,113,0.3); border-color: #2ecc71; }
 .code-line.wrong { background: rgba(231,76,60,0.3); border-color: #e74c3c; }
+/* FIX panel */
+.fix-panel {
+  margin: 20px auto; max-width: 520px;
+  padding: 20px; background: rgba(124,106,255,0.15);
+  border: 2px solid rgba(124,106,255,0.5); border-radius: 15px;
+  animation: fadeIn 0.3s ease; text-align: left;
+}
+.fix-title { font-size: 17px; font-weight: bold; color: #ffd93d; margin-bottom: 15px; }
+.fix-options { display: flex; flex-direction: column; gap: 10px; }
+.fix-btn {
+  padding: 12px 18px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08); color: #fff; font-size: 14px;
+  cursor: pointer; transition: all 0.2s; text-align: left; font-family: inherit;
+}
+.fix-btn:hover { background: rgba(124,106,255,0.3); border-color: #7c6aff; }
+.fix-btn.correct { background: rgba(46,204,113,0.4); border-color: #2ecc71; }
+.fix-btn.wrong { background: rgba(231,76,60,0.4); border-color: #e74c3c; }
 
 /* ПАЗЛ */
 .puzzle-grid {
@@ -331,10 +335,7 @@ body {
 .puzzle-piece.empty { background: transparent; border: none; cursor: default; }
 
 /* ПАМЯТЬ */
-.memory-grid {
-  display: grid; gap: 10px; justify-content: center;
-  margin: 20px auto; max-width: 500px;
-}
+.memory-grid { display: grid; gap: 10px; justify-content: center; margin: 20px auto; max-width: 500px; }
 .memory-card {
   width: 70px; height: 90px; border-radius: 10px;
   background: rgba(124,106,255,0.2); border: 2px solid rgba(124,106,255,0.5);
@@ -425,6 +426,51 @@ body {
 }
 .sort-item.wrong { animation: shake 0.4s ease; background: linear-gradient(135deg, #f39c12, #d35400); }
 
+/* ТРАССИРОВКА */
+.trace-code {
+  background: rgba(0,0,0,0.5); border-radius: 15px; padding: 20px 25px;
+  font-family: 'Consolas', monospace; text-align: left;
+  max-width: 440px; margin: 20px auto;
+  border: 2px solid rgba(124,106,255,0.4);
+}
+.trace-line {
+  padding: 6px 0; font-size: 17px; color: #e0e0e0;
+  font-family: 'Consolas', monospace; white-space: pre;
+}
+.trace-line .num { color: #ffd93d; font-weight: bold; }
+.trace-line .op { color: #e67e22; }
+.trace-line.indent { padding-left: 25px; }
+.trace-line.comment { color: #666; font-style: italic; }
+.trace-question {
+  font-size: 22px; color: #ffd93d; margin: 15px 0; font-weight: bold;
+}
+
+/* БЛОК-СХЕМА */
+.flow-assembly {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  margin: 20px auto; padding: 15px;
+  background: rgba(0,0,0,0.3); border-radius: 15px;
+  border: 2px dashed rgba(124,106,255,0.5);
+  max-width: 420px; min-height: 60px;
+}
+.flow-assembly-item {
+  padding: 10px 20px; border-radius: 10px;
+  background: rgba(46,204,113,0.2); border: 2px solid #2ecc71;
+  font-size: 14px; font-weight: bold; width: 100%; text-align: center;
+}
+.flow-arrow { color: #7c6aff; font-size: 18px; line-height: 1; }
+.flow-available {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+  margin: 20px auto; max-width: 700px;
+}
+.flow-block {
+  padding: 14px 22px; border-radius: 12px;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  cursor: pointer; font-size: 14px; font-weight: bold;
+  transition: all 0.2s; border: 2px solid transparent;
+}
+.flow-block:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 20px rgba(52,152,219,0.5); }
+
 .game-message { min-height: 30px; font-size: 15px; font-weight: bold; margin-bottom: 15px; transition: all 0.3s; }
 .game-message.ok { color: #2ecc71; }
 .game-message.err { color: #e74c3c; }
@@ -464,12 +510,14 @@ body {
   .bit-box { width: 50px; }
   .logic-display { font-size: 24px; padding: 20px; }
   .sort-item { width: 55px; height: 55px; font-size: 22px; }
+  .trace-line { font-size: 15px; }
+  .trace-code { padding: 15px; }
+  .flow-block { font-size: 13px; padding: 12px 16px; }
 }
 </style>
 </head>
 <body>
 
-<!-- УНИВЕРСАЛЬНОЕ МОДАЛЬНОЕ ОКНО -->
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal()">×</button>
@@ -516,24 +564,24 @@ body {
   <button class="btn btn-back" onclick="backToStart()">← На главную</button>
 </main>
 
-<!-- ИГРА 1 -->
+<!-- ИГРА 1 РЕМОНТ -->
 <main class="screen" id="screen-robot">
   <div class="game-header">
     <h2>🔧 Ремонт робота Робика</h2>
-    <div class="game-progress" id="robot-progress">Раунд 1 из 3</div>
+    <div class="game-progress" id="robot-progress">Раунд 1 из 2</div>
   </div>
   <p id="robot-desc" class="game-desc">Нажми на деталь, чтобы поставить её в нужный слот.</p>
   <div class="robot-area"><div class="robot-face" id="robot-face">🤖</div><div class="slots" id="robot-slots"></div></div>
   <div class="parts" id="robot-parts"></div>
   <div class="game-message" id="robot-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Ремонт', 'В этой игре тебе нужно собрать компьютер.<br><br>1. Нажимай на детали снизу.<br>2. Они будут вставать в нужные слоты.<br>3. Если поставил не туда — нажми на слот, чтобы убрать.<br>4. Собери все детали и нажми «Проверить».')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Ремонт', 'Тебе нужно собрать компьютер.<br><br>1. Нажимай на детали снизу.<br>2. Правильные встают в слоты.<br>3. Осторожно: среди деталей есть похожие, но неподходящие! Читай подписи внимательно.<br>4. Собери все нужные детали и нажми «Проверить».')">❓ Как играть</button>
     <button class="btn" onclick="checkRobot()">✓ Проверить</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
 
-<!-- ИГРА 2 -->
+<!-- ИГРА 2 КУРЬЕР -->
 <main class="screen" id="screen-courier">
   <div class="game-header"><h2>🧭 Робот-курьер</h2><div class="game-progress" id="courier-progress">Уровень 1 из 1</div></div>
   <p id="courier-desc" class="game-desc">Составь программу и нажми «Запуск».</p>
@@ -552,7 +600,7 @@ body {
   </div>
 </main>
 
-<!-- ИГРА 3 -->
+<!-- ИГРА 3 ВЗЛОМЩИК -->
 <main class="screen" id="screen-hacker">
   <div class="game-header"><h2>🕵️ Взломщик: угадай код</h2><div class="game-progress" id="hacker-progress">Попытка 1 из 8</div></div>
   <p class="game-desc" id="hacker-desc">Хакер загадал 4-значный код. Введи догадку.</p>
@@ -564,7 +612,7 @@ body {
     <input class="code-input-box" maxlength="1" inputmode="numeric" data-i="3">
   </div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Взломщик', 'Угадай секретный код из 4 цифр.<br><br>1. Введи 4 цифры и нажми «Проверить».<br>2. После проверки ты увидишь цвета:<br>🟢 Зелёный — цифра на своём месте.<br>🟡 Жёлтый — цифра есть, но не там.<br>⚪ Серый — цифры нет в коде.<br>3. У тебя есть несколько попыток. Удачи!')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Взломщик', 'Угадай секретный код из 4 цифр.<br><br>1. Введи 4 цифры и нажми «Проверить».<br>2. 🟢 Зелёный — цифра на своём месте.<br>🟡 Жёлтый — цифра есть, но не там.<br>⚪ Серый — цифры нет в коде.<br>3. У тебя несколько попыток. Удачи!')">❓ Как играть</button>
     <button class="btn btn-run" onclick="checkHackerCode()">🔍 Проверить</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
@@ -572,47 +620,51 @@ body {
   <div class="attempts-list" id="hacker-attempts"></div>
 </main>
 
-<!-- ИГРА 4 -->
+<!-- ИГРА 4 БАГ -->
 <main class="screen" id="screen-bug">
-  <div class="game-header"><h2>🐛 Баг в коде</h2><div class="game-progress" id="bug-progress">Баг 1 из 1</div></div>
+  <div class="game-header"><h2>🐛 Баг в коде</h2><div class="game-progress" id="bug-progress">Баг 1 из 2</div></div>
   <p class="game-desc">Робот выполнил программу неправильно. Найди строку с ошибкой!</p>
   <div class="bug-visual" id="bug-visual"></div>
   <div class="bug-hint" id="bug-hint"></div>
   <div class="code-block" id="bug-code"></div>
+  <div id="bug-fix-panel" class="fix-panel" style="display:none;">
+    <div class="fix-title">🔧 Как правильно исправить?</div>
+    <div class="fix-options" id="bug-fix-options"></div>
+  </div>
   <div class="game-message" id="bug-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Баг в коде', 'Робот выполняет код сверху вниз.<br><br>1. Посмотри на карту. Там есть робот (со стрелкой направления) 🤖, стены 🧱 и цель 🎯.<br>2. Прочитай подсказку под картой — что пошло не так.<br>3. Найди в коде строку, из-за которой робот ошибся.<br>4. Нажми на неё!')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Баг в коде', 'Робот выполняет код сверху вниз.<br><br>1. Посмотри на карту и прочитай подсказку.<br>2. Найди в коде строку, из-за которой робот ошибся.<br>3. Нажми на неё!<br><br><b>На сложном уровне</b> после нахождения ошибки нужно ещё выбрать правильное исправление.')">❓ Как играть</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
 
-<!-- ИГРА 5 -->
+<!-- ИГРА 5 ПАЗЛ -->
 <main class="screen" id="screen-puzzle">
   <div class="game-header"><h2>🧩 Пятнашки</h2><div class="game-progress" id="puzzle-progress">Ходы: 0</div></div>
   <p class="game-desc">Собери цифры по порядку от 1 до 8!</p>
   <div class="puzzle-grid" id="puzzle-grid"></div>
   <div class="game-message" id="puzzle-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Пятнашки', 'Классическая головоломка.<br><br>1. У тебя есть поле 3x3.<br>2. Одна клетка пустая.<br>3. Нажимай на фишки рядом с пустой клеткой, чтобы двигать их.<br>4. Собери все цифры по порядку (от 1 до 8) в верхнем левом углу.')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Пятнашки', 'Классическая головоломка.<br><br>1. Поле 3x3, одна клетка пустая.<br>2. Нажимай на фишки рядом с пустой клеткой, чтобы двигать их.<br>3. Собери цифры по порядку от 1 до 8.')">❓ Как играть</button>
     <button class="btn btn-back" onclick="startPuzzleGame()">↺ Сброс</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
 
-<!-- ИГРА 6 -->
+<!-- ИГРА 6 ПАМЯТЬ -->
 <main class="screen" id="screen-memory">
   <div class="game-header"><h2>🧠 Найди пару</h2><div class="game-progress" id="memory-progress">Пары: 0 / 4</div></div>
   <p class="game-desc">Найди все пары одинаковых IT-эмодзи.</p>
   <div class="memory-grid" id="memory-grid"></div>
   <div class="game-message" id="memory-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Найди пару', 'Игра на тренировку памяти.<br><br>1. Нажимай на карточки, чтобы перевернуть их.<br>2. Запоминай, где какой эмодзи.<br>3. Найди две одинаковые карточки подряд — они исчезнут.<br>4. Собери все пары!')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Найди пару', 'Игра на память.<br><br>1. Нажимай на карточки, чтобы перевернуть их.<br>2. Найди две одинаковые подряд — они исчезнут.<br>3. Собери все пары!')">❓ Как играть</button>
     <button class="btn btn-back" onclick="startMemoryGame()">↺ Сброс</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
 
-<!-- ИГРА 7 -->
+<!-- ИГРА 7 ШИФР -->
 <main class="screen" id="screen-cipher">
   <div class="game-header"><h2>🔤 Шифр Цезаря</h2><div class="game-progress" id="cipher-progress">Шифр 1 из 3</div></div>
   <p class="game-desc" id="cipher-desc">Каждая буква сдвинута на 2 шага вперёд по алфавиту.</p>
@@ -620,13 +672,13 @@ body {
   <input type="text" class="cipher-input" id="cipher-input" placeholder="Введи слово">
   <div class="game-message" id="cipher-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Шифр Цезаря', 'Древний шифр: каждая буква сдвинута на <b>2 шага вперёд</b>.<br><br>Чтобы расшифровать — сдвигай буквы на 2 шага <b>назад</b>.<br><br>Пример: зашифровано «ГВЛФ»:<br>Г → 2 шага назад → Б<br>В → 2 шага назад → А<br>Л → 2 шага назад → Й<br>Ф → 2 шага назад → Т<br>Получилось слово «БАЙТ»!<br><br>Введи отгаданное слово и нажми «Проверить»!')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Шифр Цезаря', 'Каждая буква сдвинута на <b>2 шага вперёд</b>.<br>Чтобы расшифровать — сдвигай на 2 шага <b>назад</b>.<br><br>Пример: «ГВЛФ» → БАЙТ.')">❓ Как играть</button>
     <button class="btn btn-run" onclick="checkCipher()">✓ Проверить</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
 
-<!-- ИГРА 8 -->
+<!-- ИГРА 8 СИСТЕМЫ СЧИСЛЕНИЯ -->
 <main class="screen" id="screen-numsys">
   <div class="game-header"><h2>🧮 Системы счисления</h2><div class="game-progress" id="numsys-progress">Пример 1 из 3</div></div>
   <p class="game-desc" id="numsys-desc"></p>
@@ -637,25 +689,20 @@ body {
   <div class="numsys-cheat">
     <div class="numsys-cheat-title">💡 Шпаргалка: как переводят в школе</div>
     <b>Из двоичной в десятичную:</b><br>
-    1. Начни с крайней <b>правой</b> цифры (это позиция 0).<br>
-    2. Умножь каждую цифру на 2 в степени её позиции (справа налево: 2⁰, 2¹, 2², 2³...).<br>
-    3. Сложи все полученные значения.<br>
-    Пример: <span class="ex">1011₂</span><br>
-    • 1 × 2³ = 8<br>
-    • 0 × 2² = 0<br>
-    • 1 × 2¹ = 2<br>
-    • 1 × 2⁰ = 1<br>
-    Сумма: <span class="ex">8 + 0 + 2 + 1 = 11₁₀</span>
+    1. Начни с крайней <b>правой</b> цифры (позиция 0).<br>
+    2. Умножь каждую цифру на 2 в степени её позиции.<br>
+    3. Сложи все значения.<br>
+    Пример: <span class="ex">1011₂</span> = 1×8 + 0×4 + 1×2 + 1×1 = <span class="ex">11₁₀</span>
   </div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Системы счисления', 'Люди считают в <b>десятичной</b> системе (цифры 0–9), а компьютер — в <b>двоичной</b> (только 0 и 1).<br><br><b>Как перевести 1011₂ в обычное число:</b><br>1. Подпиши степени двойки справа налево: 2⁰, 2¹, 2², 2³.<br>2. Умножь каждую цифру на её степень: 1×8, 0×4, 1×2, 1×1.<br>3. Сложи результаты: 8 + 0 + 2 + 1 = 11.<br><br>На экране есть «шпаргалка» и разбор со степенями — смотри на него, если забыл!')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Системы счисления', 'Компьютер считает в двоичной системе (0 и 1).<br><br>Смотри шпаргалку на экране — там разбор со степенями.')">❓ Как играть</button>
     <button class="btn btn-run" onclick="checkNumsys()">✓ Проверить</button>
     <button class="btn btn-back" onclick="startNumsysGame()">↺ Сброс</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
 
-<!-- ИГРА 9 -->
+<!-- ИГРА 9 ЛОГИКА -->
 <main class="screen" id="screen-logic">
   <div class="game-header"><h2>⚡ Логические вентили</h2><div class="game-progress" id="logic-progress">Пример 1 из 3</div></div>
   <p class="game-desc" id="logic-desc">Определи результат логической операции.</p>
@@ -663,20 +710,49 @@ body {
   <div class="game-buttons" id="logic-options"></div>
   <div class="game-message" id="logic-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Логика', 'Компьютер понимает только 0 (ложь) и 1 (истина).<br><br><b>AND (И, ∧):</b> 1 только если оба 1.<br><b>OR (ИЛИ, ∨):</b> 1 если хотя бы один 1.<br><b>XOR (Исключающее ИЛИ, ⊕):</b> 1 если значения разные.<br><b>NOT (НЕ, ¬):</b> меняет 0 на 1 и 1 на 0.')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Логика', 'Компьютер понимает 0 (ложь) и 1 (истина).<br><br><b>AND (И, ∧):</b> 1 только если оба 1.<br><b>OR (ИЛИ, ∨):</b> 1 если хотя бы один 1.<br><b>XOR (Исключающее ИЛИ, ⊕):</b> 1 если значения разные.<br><b>NOT (НЕ, ¬):</b> меняет 0 на 1 и 1 на 0.')">❓ Как играть</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
 
-<!-- ИГРА 10 -->
+<!-- ИГРА 10 СОРТИРОВКА -->
 <main class="screen" id="screen-sorting">
   <div class="game-header"><h2>🔢 Сортировка чисел</h2><div class="game-progress" id="sorting-progress">Уровень 1 из 3</div></div>
-  <p class="game-desc">Нажимай на числа в порядке возрастания (от меньшего к большему), чтобы отсортировать их!</p>
+  <p class="game-desc">Нажимай на числа в порядке возрастания (от меньшего к большему)!</p>
   <div class="sorting-grid" id="sorting-grid"></div>
   <div class="game-message" id="sorting-message"></div>
   <div class="game-buttons">
-    <button class="btn btn-help" onclick="showHelp('Сортировка', 'Алгоритмы сортировки упорядочивают данные.<br><br>1. Перед тобой набор чисел в случайном порядке.<br>2. Нажимай на них строго от самого маленького к самому большому.<br>3. Правильно нажатое число станет зелёным и заблокируется.<br>4. Собери весь ряд по порядку!')">❓ Как играть</button>
+    <button class="btn btn-help" onclick="showHelp('Сортировка', '1. Перед тобой набор чисел в случайном порядке.<br>2. Нажимай от самого маленького к самому большому.<br>3. Правильно нажатое число станет зелёным.<br>4. Собери весь ряд по порядку!')">❓ Как играть</button>
     <button class="btn btn-back" onclick="startSortingGame()">↺ Сброс</button>
+    <button class="btn btn-back" onclick="backToMap()">← На карту</button>
+  </div>
+</main>
+
+<!-- ИГРА 11 ТРАССИРОВКА -->
+<main class="screen" id="screen-trace">
+  <div class="game-header"><h2>📝 Что выведет код?</h2><div class="game-progress" id="trace-progress">Задача 1 из 3</div></div>
+  <p class="game-desc" id="trace-desc">Прочитай код построчно и определи значение переменной в конце.</p>
+  <div class="trace-code" id="trace-code"></div>
+  <div class="trace-question" id="trace-question"></div>
+  <input type="text" class="cipher-input" id="trace-input" placeholder="Твой ответ" inputmode="numeric">
+  <div class="game-message" id="trace-message"></div>
+  <div class="game-buttons">
+    <button class="btn btn-help" onclick="showHelp('Трассировка', 'Это как «прогнать программу в голове».<br><br>1. Иди по строчкам сверху вниз.<br>2. Каждое присваивание <b>var = ...</b> меняет значение переменной.<br>3. Дойдя до конца, посмотри, чему равна переменная в вопросе.<br>4. Введи число и нажми «Проверить».<br><br>Пример:<br><b>x = 3</b> → x стал 3<br><b>y = 5</b> → y стал 5<br><b>x = x + y</b> → x = 3 + 5 = 8<br>Ответ: 8.')">❓ Как играть</button>
+    <button class="btn btn-run" onclick="checkTrace()">✓ Проверить</button>
+    <button class="btn btn-back" onclick="backToMap()">← На карту</button>
+  </div>
+</main>
+
+<!-- ИГРА 12 БЛОК-СХЕМА -->
+<main class="screen" id="screen-flow">
+  <div class="game-header"><h2>📊 Блок-схема алгоритма</h2><div class="game-progress" id="flow-progress">Схема 1 из 3</div></div>
+  <p class="game-desc" id="flow-desc">Нажимай на блоки в правильном порядке, чтобы собрать алгоритм.</p>
+  <div class="trace-question" id="flow-title"></div>
+  <div class="flow-assembly" id="flow-assembly"></div>
+  <div class="flow-available" id="flow-available"></div>
+  <div class="game-message" id="flow-message"></div>
+  <div class="game-buttons">
+    <button class="btn btn-help" onclick="showHelp('Блок-схема', 'Блок-схема — это алгоритм в виде блоков, соединённых стрелками.<br><br>1. Первый блок «▶ Начало» уже стоит.<br>2. Внизу — перемешанные блоки алгоритма.<br>3. Нажимай на тот блок, который должен идти следующим.<br>4. Собери всю цепочку до «⬛ Конец».<br><br>Подумай: чтобы компьютер посчитал сумму, сначала надо ввести числа, потом посчитать, потом вывести результат.')">❓ Как играть</button>
     <button class="btn btn-back" onclick="backToMap()">← На карту</button>
   </div>
 </main>
@@ -694,7 +770,7 @@ function closeModal() {
   document.getElementById('modal-overlay').classList.remove('show');
 }
 
-const TOTAL_LEVELS = 10;
+const TOTAL_LEVELS = 12;
 const game = { difficulty: 'easy', score: 0, unlockedLevels: TOTAL_LEVELS, completedLevels: [] };
 const quizData = [
   { q: 'Для чего нужен процессор?', o: ['Для хранения фото', 'Для вычислений (мозг ПК)', 'Для вывода звука'], a: 1, fact: 'Процессор выполняет все вычисления в компьютере.' },
@@ -747,7 +823,8 @@ function updateMap() {
     { icon: '🕵️', name: 'Взломщик' }, { icon: '🐛', name: 'Баг' },
     { icon: '🧩', name: 'Пятнашки' }, { icon: '🧠', name: 'Память' },
     { icon: '🔤', name: 'Шифр Цезаря' }, { icon: '🧮', name: 'Системы счисления' },
-    { icon: '⚡', name: 'Логика' }, { icon: '🔢', name: 'Сортировка' }
+    { icon: '⚡', name: 'Логика' }, { icon: '🔢', name: 'Сортировка' },
+    { icon: '📝', name: 'Трассировка' }, { icon: '📊', name: 'Блок-схема' }
   ];
   document.getElementById('map-grid').innerHTML = levels.map((l, i) => {
     const n = i + 1; let status = 'Доступно'; let cls = '';
@@ -758,10 +835,12 @@ function updateMap() {
 }
 function openLevel(n) {
   if (n > game.unlockedLevels) return;
-  if (n === 1) startRobotGame(); else if (n === 2) startCourierGame(); else if (n === 3) startHackerGame();
-  else if (n === 4) startBugGame(); else if (n === 5) startPuzzleGame(); else if (n === 6) startMemoryGame();
-  else if (n === 7) startCipherGame(); else if (n === 8) startNumsysGame();
-  else if (n === 9) startLogicGame(); else if (n === 10) startSortingGame();
+  const openers = {
+    1: startRobotGame, 2: startCourierGame, 3: startHackerGame, 4: startBugGame,
+    5: startPuzzleGame, 6: startMemoryGame, 7: startCipherGame, 8: startNumsysGame,
+    9: startLogicGame, 10: startSortingGame, 11: startTraceGame, 12: startFlowGame
+  };
+  if (openers[n]) openers[n]();
 }
 function finishLevel(n) {
   if (!game.completedLevels.includes(n)) game.completedLevels.push(n);
@@ -772,29 +851,93 @@ function shuffle(a) {
   const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr;
 }
 
-// ===== 1. РЕМОНТ =====
-let robot = { round: 1, totalRounds: 1, needed: [], placed: [], available: [] };
-function startRobotGame() { robot.round = 1; robot.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadRobotRound(); showScreen('screen-robot'); }
+/* ===================== 1. РЕМОНТ (усложнён) ===================== */
+let robot = { round: 1, totalRounds: 2, needed: [], placed: [], available: [] };
+function startRobotGame() {
+  robot.round = 1;
+  robot.totalRounds = game.difficulty === 'easy' ? 2 : 4;
+  loadRobotRound();
+  showScreen('screen-robot');
+}
 function loadRobotRound() {
   robot.placed = [];
   if (game.difficulty === 'easy') {
-    robot.needed = [{ id: 'cpu', name: '🧠 Процессор' }, { id: 'ram', name: '💾 Память' }, { id: 'bat', name: '🔋 Батарея' }];
-    robot.available = [...robot.needed]; document.getElementById('robot-desc').textContent = 'Собери все 3 детали.';
+    const rounds = [
+      { needed: [
+          { id: 'cpu', name: '🧠 Процессор' }, { id: 'ram', name: '💾 Память' }, { id: 'bat', name: '🔋 Батарея' }
+        ],
+        fakes: [ { id: 'f1', name: '🍕 Пицца', fake: true }, { id: 'f2', name: '🍔 Бургер', fake: true } ],
+        desc: 'Собери все 3 детали.' },
+      { needed: [
+          { id: 'screen', name: '📺 Экран' }, { id: 'keyb', name: '⌨️ Клавиатура' }, { id: 'mouse', name: '🖱️ Мышь' }
+        ],
+        fakes: [ { id: 'f3', name: '🎈 Шарик', fake: true }, { id: 'f4', name: '🎸 Гитара', fake: true } ],
+        desc: 'Подключи устройства ввода-вывода.' }
+    ];
+    const r = rounds[robot.round - 1];
+    robot.needed = r.needed;
+    robot.available = shuffle([...r.needed, ...r.fakes]);
+    document.getElementById('robot-desc').textContent = r.desc;
   } else {
     const rounds = [
-      { needed: [{ id: 'cpu', name: '🧠 Процессор' }, { id: 'cool', name: '❄️ Кулер' }, { id: 'mb', name: '🔌 Материнка' }], fake: [{ id: 'fake1', name: '🍕 Пицца', fake: true }], desc: 'Собери «мозг» — процессор, кулер и материнку.' },
-      { needed: [{ id: 'bat', name: '🔋 Батарея 12V' }, { id: 'ram', name: '💾 Память' }, { id: 'gpu', name: '🎮 Видеокарта' }], fake: [{ id: 'bat5', name: '🔋 Батарея 5V', fake: true }], desc: 'Выбери правильную батарею — 12V!' },
-      { needed: [{ id: 'screen', name: '📺 Экран' }, { id: 'keyb', name: '⌨️ Клавиатура' }, { id: 'mouse', name: '🖱️ Мышь' }], fake: [{ id: 'fake4', name: '🎈 Шарик', fake: true }], desc: 'Подключи устройства ввода-вывода.' }
+      { needed: [
+          { id: 'cpu', name: '🧠 Процессор' }, { id: 'cool', name: '❄️ Кулер' },
+          { id: 'mb', name: '🔌 Материнка' }, { id: 'psu750', name: '⚡ Блок питания 750W' }
+        ],
+        fakes: [
+          { id: 'psu400', name: '⚡ Блок питания 400W', fake: true },
+          { id: 'fake_cool', name: '❄️ Кулер для телефона', fake: true },
+          { id: 'fake_pizza', name: '🍕 Пицца', fake: true }
+        ],
+        desc: 'Собери мощный ПК. Блок питания — строго 750W!' },
+      { needed: [
+          { id: 'ram_ddr4', name: '💾 RAM DDR4 16GB' }, { id: 'ssd', name: '💽 SSD 512GB' },
+          { id: 'gpu_rtx', name: '🎮 Видеокарта RTX' }
+        ],
+        fakes: [
+          { id: 'ram_ddr2', name: '💾 RAM DDR2 16GB', fake: true },
+          { id: 'hdd', name: '💽 HDD 512GB (медленный)', fake: true },
+          { id: 'igpu', name: '🎮 Встроенная графика', fake: true }
+        ],
+        desc: 'Для игр: DDR4, SSD и дискретная видеокарта.' },
+      { needed: [
+          { id: 'monitor144', name: '📺 Монитор 144Hz' }, { id: 'mech', name: '⌨️ Механическая клавиатура' },
+          { id: 'gmouse', name: '🖱️ Игровая мышь' }, { id: 'headset', name: '🎧 Наушники' }
+        ],
+        fakes: [
+          { id: 'monitor60', name: '📺 Монитор 60Hz', fake: true },
+          { id: 'membrane', name: '⌨️ Мембранная клавиатура', fake: true },
+          { id: 'office_mouse', name: '🖱️ Офисная мышь', fake: true }
+        ],
+        desc: 'Собери геймерское место: 144Hz, механика, игровая мышь.' },
+      { needed: [
+          { id: 'bat12', name: '🔋 Батарея 12V' }, { id: 'motor', name: '⚙️ Мотор' },
+          { id: 'sensor', name: '📡 Датчик' }, { id: 'board', name: '🎛️ Плата управления' }
+        ],
+        fakes: [
+          { id: 'bat5', name: '🔋 Батарея 5V', fake: true },
+          { id: 'toy_motor', name: '⚙️ Игрушечный мотор', fake: true },
+          { id: 'broken_sensor', name: '📡 Сломанный датчик', fake: true }
+        ],
+        desc: 'Собери робота: батарея 12V, мощный мотор, рабочий датчик.' }
     ];
-    const r = rounds[robot.round - 1]; robot.needed = r.needed; robot.available = shuffle([...r.needed, ...r.fake]); document.getElementById('robot-desc').textContent = r.desc;
+    const r = rounds[robot.round - 1];
+    robot.needed = r.needed;
+    robot.available = shuffle([...r.needed, ...r.fakes]);
+    document.getElementById('robot-desc').textContent = r.desc;
   }
-  document.getElementById('robot-progress').textContent = `Раунд ${robot.round} из ${robot.totalRounds}`; renderRobotSlots(); renderRobotParts(); setRobotMessage('', '');
+  document.getElementById('robot-progress').textContent = `Раунд ${robot.round} из ${robot.totalRounds}`;
+  renderRobotSlots(); renderRobotParts(); setRobotMessage('', '');
 }
 function renderRobotSlots() {
-  document.getElementById('robot-slots').innerHTML = robot.needed.map(p => `<div class="slot ${robot.placed.includes(p.id) ? 'filled' : ''}" onclick="removeFromSlot('${p.id}')">${robot.placed.includes(p.id) ? '✓ ' + p.name : p.name}<small>${robot.placed.includes(p.id) ? 'стоит' : 'пусто'}</small></div>`).join('');
+  document.getElementById('robot-slots').innerHTML = robot.needed.map(p =>
+    `<div class="slot ${robot.placed.includes(p.id) ? 'filled' : ''}" onclick="removeFromSlot('${p.id}')">${robot.placed.includes(p.id) ? '✓ ' + p.name : p.name}<small>${robot.placed.includes(p.id) ? 'стоит' : 'пусто'}</small></div>`
+  ).join('');
 }
 function renderRobotParts() {
-  document.getElementById('robot-parts').innerHTML = robot.available.map(p => `<div class="part ${p.fake ? 'fake' : ''} ${robot.placed.includes(p.id) ? 'used' : ''}" onclick="placePart('${p.id}', '${p.name}', ${!!p.fake})">${p.name}</div>`).join('');
+  document.getElementById('robot-parts').innerHTML = robot.available.map(p =>
+    `<div class="part ${p.fake ? 'fake' : ''} ${robot.placed.includes(p.id) ? 'used' : ''}" onclick="placePart('${p.id}', '${p.name}', ${!!p.fake})">${p.name}</div>`
+  ).join('');
 }
 function placePart(id, name, isFake) {
   if (isFake) { game.score = Math.max(0, game.score - 2); updateScore(); setRobotMessage('❌ Не деталь! −2', 'err'); return; }
@@ -810,16 +953,23 @@ function checkRobot() {
 }
 function setRobotMessage(text, type) { const el = document.getElementById('robot-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 2. КУРЬЕР =====
+/* ===================== 2. КУРЬЕР ===================== */
 let courier = { size: 3, robot: {x:0,y:0}, start: {x:0,y:0}, goal: {x:2,y:2}, walls: [], commands: [], maxCommands: 6, level: 1, totalLevels: 1 };
 function startCourierGame() { courier.level = 1; courier.totalLevels = game.difficulty === 'easy' ? 1 : 3; loadCourierLevel(); showScreen('screen-courier'); }
 function loadCourierLevel() {
   if (game.difficulty === 'easy') { courier.size = 3; courier.start = {x:0,y:0}; courier.goal = {x:2,y:2}; courier.walls = []; courier.maxCommands = 6; }
   else {
-    const levels = [{ size: 3, start: {x:0,y:0}, goal: {x:2,y:2}, walls: [], max: 6 }, { size: 4, start: {x:0,y:0}, goal: {x:3,y:3}, walls: [{x:1,y:1},{x:2,y:1}], max: 9 }, { size: 5, start: {x:0,y:0}, goal: {x:4,y:4}, walls: [{x:1,y:1},{x:2,y:2},{x:3,y:1}], max: 12 }];
-    const l = levels[courier.level - 1]; courier.size = l.size; courier.start = l.start; courier.goal = l.goal; courier.walls = l.walls; courier.maxCommands = l.max;
+    const levels = [
+      { size: 3, start: {x:0,y:0}, goal: {x:2,y:2}, walls: [], max: 6 },
+      { size: 4, start: {x:0,y:0}, goal: {x:3,y:3}, walls: [{x:1,y:1},{x:2,y:1}], max: 9 },
+      { size: 5, start: {x:0,y:0}, goal: {x:4,y:4}, walls: [{x:1,y:1},{x:2,y:2},{x:3,y:1}], max: 12 }
+    ];
+    const l = levels[courier.level - 1];
+    courier.size = l.size; courier.start = l.start; courier.goal = l.goal; courier.walls = l.walls; courier.maxCommands = l.max;
   }
-  courier.robot = {...courier.start}; courier.commands = []; document.getElementById('courier-progress').textContent = `Уровень ${courier.level} из ${courier.totalLevels}`; renderCourierBoard(); renderCourierProgram(); setCourierMessage('', '');
+  courier.robot = {...courier.start}; courier.commands = [];
+  document.getElementById('courier-progress').textContent = `Уровень ${courier.level} из ${courier.totalLevels}`;
+  renderCourierBoard(); renderCourierProgram(); setCourierMessage('', '');
 }
 function renderCourierBoard() {
   const board = document.getElementById('courier-board'); board.style.gridTemplateColumns = `repeat(${courier.size}, 60px)`; let html = '';
@@ -859,13 +1009,15 @@ function runProgram() {
 }
 function setCourierMessage(text, type) { const el = document.getElementById('courier-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 3. ВЗЛОМЩИК =====
+/* ===================== 3. ВЗЛОМЩИК ===================== */
 let hacker = { secret: [], attempts: [], maxAttempts: 8 };
 function startHackerGame() {
   hacker.secret = []; for (let i = 0; i < 4; i++) hacker.secret.push(Math.floor(Math.random() * 10));
   hacker.attempts = []; hacker.maxAttempts = game.difficulty === 'easy' ? 8 : 6;
-  document.getElementById('hacker-progress').textContent = `Попытка 1 из ${hacker.maxAttempts}`; document.getElementById('hacker-attempts').innerHTML = ''; document.getElementById('hacker-message').textContent = '';
-  document.querySelectorAll('.code-input-box').forEach(inp => { inp.value = ''; inp.disabled = false; }); document.querySelector('.code-input-box[data-i="0"]').focus(); showScreen('screen-hacker');
+  document.getElementById('hacker-progress').textContent = `Попытка 1 из ${hacker.maxAttempts}`;
+  document.getElementById('hacker-attempts').innerHTML = ''; document.getElementById('hacker-message').textContent = '';
+  document.querySelectorAll('.code-input-box').forEach(inp => { inp.value = ''; inp.disabled = false; });
+  document.querySelector('.code-input-box[data-i="0"]').focus(); showScreen('screen-hacker');
 }
 document.addEventListener('input', e => { if (!e.target.classList.contains('code-input-box')) return; e.target.value = e.target.value.replace(/\D/g, ''); const i = parseInt(e.target.dataset.i); if (e.target.value && i < 3) document.querySelector(`.code-input-box[data-i="${i+1}"]`).focus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('screen-hacker').classList.contains('active')) checkHackerCode(); });
@@ -877,65 +1029,173 @@ function checkHackerCode() {
   for (let i = 0; i < 4; i++) { if (guessCopy[i] === null) continue; const idx = secretCopy.indexOf(guessCopy[i]); if (idx !== -1) { result[i] = 'yellow'; secretCopy[idx] = null; } else result[i] = 'gray'; }
   hacker.attempts.push({ guess: [...guess], result: [...result] }); renderHackerAttempts();
   if (result.every(r => r === 'green')) {
-    const points = game.difficulty === 'easy' ? 20 : 30; game.score += points; updateScore(); setHackerMessage(`🎉 Взломан! +${points}`, 'ok'); document.querySelectorAll('.code-input-box').forEach(inp => inp.disabled = true); setTimeout(() => finishLevel(3), 2000); return;
+    const points = game.difficulty === 'easy' ? 20 : 30; game.score += points; updateScore(); setHackerMessage(`🎉 Взломан! +${points}`, 'ok');
+    document.querySelectorAll('.code-input-box').forEach(inp => inp.disabled = true); setTimeout(() => finishLevel(3), 2000); return;
   }
   if (hacker.attempts.length >= hacker.maxAttempts) { setHackerMessage(`💥 Конец! Код: ${hacker.secret.join('')}`, 'err'); document.querySelectorAll('.code-input-box').forEach(inp => inp.disabled = true); setTimeout(() => startHackerGame(), 3000); return; }
-  document.getElementById('hacker-progress').textContent = `Попытка ${hacker.attempts.length + 1} из ${hacker.maxAttempts}`; setHackerMessage('Ещё раз!', 'info'); document.querySelectorAll('.code-input-box').forEach(inp => inp.value = ''); document.querySelector('.code-input-box[data-i="0"]').focus();
+  document.getElementById('hacker-progress').textContent = `Попытка ${hacker.attempts.length + 1} из ${hacker.maxAttempts}`;
+  setHackerMessage('Ещё раз!', 'info'); document.querySelectorAll('.code-input-box').forEach(inp => inp.value = '');
+  document.querySelector('.code-input-box[data-i="0"]').focus();
 }
 function renderHackerAttempts() { document.getElementById('hacker-attempts').innerHTML = hacker.attempts.map(att => `<div class="attempt-row">${att.guess.map((d, i) => `<div class="attempt-digit ${att.result[i]}">${d}</div>`).join('')}</div>`).join(''); }
 function setHackerMessage(text, type) { const el = document.getElementById('hacker-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 4. БАГ =====
-let bug = { round: 1, totalRounds: 3 };
-function startBugGame() { bug.round = 1; bug.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadBugRound(); showScreen('screen-bug'); }
-
+/* ===================== 4. БАГ (усложнён) ===================== */
+let bug = { round: 1, totalRounds: 2, bugIndex: 0, fixOptions: null, correctFix: 0 };
+function startBugGame() {
+  bug.round = 1;
+  bug.totalRounds = game.difficulty === 'easy' ? 2 : 4;
+  loadBugRound();
+  showScreen('screen-bug');
+}
 function loadBugRound() {
   document.getElementById('bug-progress').textContent = `Баг ${bug.round} из ${bug.totalRounds}`;
-  let lines, bugIndex, visualHTML, hintText;
+  document.getElementById('bug-fix-panel').style.display = 'none';
 
-  if (bug.round === 1) {
-    hintText = 'Робот смотрит вверх ⬆️. Цель 🎯 находится справа. Робот повернул налево и врезался. Какая команда должна быть вместо «поверни налево»?';
-    visualHTML = `
-      <div class="bug-cell"></div><div class="bug-cell goal">🎯</div><div class="bug-cell wall">🧱</div>
-      <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
-      <div class="bug-cell robot">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
-    `;
-    lines = ['шаг вперёд', 'шаг вперёд', 'поверни налево', 'шаг вперёд', 'скажи «Готово!»'];
-    bugIndex = 2;
-  } else if (bug.round === 2) {
-    hintText = 'Робот должен посчитать от 1 до 3. Но он выводит числа на экран дважды. Найди лишнюю команду.';
-    visualHTML = `<div style="font-size:30px; padding: 20px;">1, 1, 2, 2, 3, 3</div>`;
-    lines = ['счёт = 0', 'пока счёт < 3:', '   счёт = счёт + 1', '   скажи счёт', '   скажи счёт', 'скажи «Готово!»'];
-    bugIndex = 4;
+  let lines, bugIndex, visualHTML, hintText, fixOptions = null, correctFix = 0;
+
+  if (game.difficulty === 'easy') {
+    const rounds = [
+      {
+        hint: 'Робот смотрит вверх ⬆️. Цель 🎯 справа. Робот повернул налево и врезался. Какая команда должна быть вместо «поверни налево»?',
+        visual: `
+          <div class="bug-cell"></div><div class="bug-cell goal">🎯</div><div class="bug-cell wall">🧱</div>
+          <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
+          <div class="bug-cell robot">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
+        `,
+        lines: ['шаг вперёд', 'шаг вперёд', 'поверни налево', 'шаг вперёд', 'скажи «Готово!»'],
+        bugIndex: 2
+      },
+      {
+        hint: 'Робот должен пройти 3 шага вперёд по ровной дороге. Одна команда тут лишняя.',
+        visual: `
+          <div class="bug-cell robot">🤖</div><div class="bug-cell"></div><div class="bug-cell goal">🎯</div>
+          <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell"></div>
+          <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell"></div>
+        `,
+        lines: ['шаг вперёд', 'прыжок вверх', 'шаг вперёд', 'шаг вперёд', 'скажи «Готово!»'],
+        bugIndex: 1
+      }
+    ];
+    const r = rounds[bug.round - 1];
+    hintText = r.hint; visualHTML = r.visual; lines = r.lines; bugIndex = r.bugIndex;
   } else {
-    hintText = 'Робот должен идти, ПОКА НЕ встретит стену. Но он стоит на месте. Ошибка в условии цикла.';
-    visualHTML = `
-      <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell"></div>
-      <div class="bug-cell"></div><div class="bug-cell"></div><div class="bug-cell"></div>
-      <div class="bug-cell robot">🤖</div><div class="bug-cell"></div><div class="bug-cell wall">🧱</div>
-    `;
-    lines = ['пока впереди стена:', '   шаг вперёд', 'скажи «Стена!»'];
-    bugIndex = 0;
+    const rounds = [
+      {
+        hint: 'Робот должен посчитать от 1 до 3. Но числа выводятся дважды. Найди лишнюю команду.',
+        visual: `<div style="font-size:30px; padding: 20px;">1, 1, 2, 2, 3, 3</div>`,
+        lines: ['счёт = 0', 'пока счёт < 3:', '   счёт = счёт + 1', '   скажи счёт', '   скажи счёт', 'скажи «Готово!»'],
+        bugIndex: 4,
+        fixes: [
+          { text: 'Убрать повторяющуюся строку «скажи счёт»', correct: true },
+          { text: 'Заменить «счёт < 3» на «счёт < 5»' },
+          { text: 'Изменить «счёт = счёт + 1» на «счёт = счёт + 2»' }
+        ]
+      },
+      {
+        hint: 'Программа должна вывести числа 1, 2, 3, 4, 5. Но она выводит только до 4. Ошибка в условии цикла.',
+        visual: `<div style="font-size:26px; padding: 20px;">Вывод: 1, 2, 3, 4</div>`,
+        lines: ['счёт = 1', 'пока счёт < 5:', '   скажи счёт', '   счёт = счёт + 1'],
+        bugIndex: 1,
+        fixes: [
+          { text: 'Заменить «счёт < 5» на «счёт <= 5»', correct: true },
+          { text: 'Заменить «счёт < 5» на «счёт < 4»' },
+          { text: 'Изменить «счёт = счёт + 1» на «счёт = счёт + 2»' }
+        ]
+      },
+      {
+        hint: 'Программа должна вывести сумму a и b. Но выводится только a. Найди строку с ошибкой.',
+        visual: `<div style="font-size:26px; padding: 20px;">Вывод: 5 (а должно быть 8)</div>`,
+        lines: ['a = 5', 'b = 3', 'сумма = a + b', 'скажи a', 'скажи «Готово!»'],
+        bugIndex: 3,
+        fixes: [
+          { text: 'Заменить «скажи a» на «скажи сумма»', correct: true },
+          { text: 'Заменить «скажи a» на «скажи b»' },
+          { text: 'Заменить «сумма = a + b» на «сумма = a - b»' }
+        ]
+      },
+      {
+        hint: 'Программа «зависла» — она никогда не закончит работу. В цикле не хватает важной строки.',
+        visual: `<div style="font-size:26px; padding: 20px;">∞ (бесконечный цикл)</div>`,
+        lines: ['x = 0', 'пока x < 10:', '   скажи x', 'скажи «Готово!»'],
+        bugIndex: 2,
+        fixes: [
+          { text: 'Добавить строку «x = x + 1» внутри цикла', correct: true },
+          { text: 'Заменить условие на «пока x > 10»' },
+          { text: 'Убрать строку «скажи x»' }
+        ]
+      }
+    ];
+    const r = rounds[bug.round - 1];
+    hintText = r.hint; visualHTML = r.visual; lines = r.lines; bugIndex = r.bugIndex;
+    fixOptions = r.fixes; correctFix = r.fixes.findIndex(f => f.correct);
   }
 
   bug.bugIndex = bugIndex;
+  bug.fixOptions = fixOptions;
+  bug.correctFix = correctFix;
+
   document.getElementById('bug-hint').textContent = '💡 ' + hintText;
   document.getElementById('bug-visual').innerHTML = visualHTML;
-  document.getElementById('bug-code').innerHTML = lines.map((line, i) => `<div class="code-line" data-i="${i}" onclick="chooseBugLine(${i})">${line}</div>`).join('');
+  document.getElementById('bug-code').innerHTML = lines.map((line, i) =>
+    `<div class="code-line" data-i="${i}" onclick="chooseBugLine(${i})">${line}</div>`
+  ).join('');
   setBugMessage('', '');
 }
-
 function chooseBugLine(i) {
   const line = document.querySelector(`.code-line[data-i="${i}"]`);
   if (line.classList.contains('correct') || line.classList.contains('wrong')) return;
   if (i === bug.bugIndex) {
-    line.classList.add('correct'); const points = game.difficulty === 'easy' ? 10 : 15; game.score += points; updateScore(); setBugMessage(`✅ Верно! +${points}`, 'ok');
-    setTimeout(() => { if (bug.round < bug.totalRounds) { bug.round++; loadBugRound(); } else finishLevel(4); }, 2000);
-  } else { line.classList.add('wrong'); setBugMessage('❌ Это правильная строка!', 'err'); }
+    line.classList.add('correct');
+    if (game.difficulty === 'hard' && bug.fixOptions) {
+      showFixOptions();
+    } else {
+      const points = 10;
+      game.score += points; updateScore();
+      setBugMessage(`✅ Верно! +${points}`, 'ok');
+      setTimeout(() => {
+        if (bug.round < bug.totalRounds) { bug.round++; loadBugRound(); }
+        else finishLevel(4);
+      }, 2000);
+    }
+  } else {
+    line.classList.add('wrong');
+    setBugMessage('❌ Это правильная строка!', 'err');
+  }
+}
+function showFixOptions() {
+  const panel = document.getElementById('bug-fix-panel');
+  document.getElementById('bug-fix-options').innerHTML = bug.fixOptions.map((f, i) =>
+    `<button class="fix-btn" onclick="chooseFix(${i})">${f.text}</button>`
+  ).join('');
+  panel.style.display = 'block';
+  setBugMessage('✅ Строка найдена! Теперь выбери правильное исправление.', 'ok');
+}
+function chooseFix(idx) {
+  const btns = document.querySelectorAll('.fix-btn');
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  if (idx === bug.correctFix) {
+    btns[idx].classList.add('correct');
+    const points = 20;
+    game.score += points; updateScore();
+    setBugMessage(`✅ Отлично! +${points}`, 'ok');
+    setTimeout(() => {
+      if (bug.round < bug.totalRounds) { bug.round++; loadBugRound(); }
+      else finishLevel(4);
+    }, 2000);
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[bug.correctFix].classList.add('correct');
+    setBugMessage('❌ Неверное исправление. Правильный вариант подсвечен зелёным.', 'err');
+    setTimeout(() => {
+      if (bug.round < bug.totalRounds) { bug.round++; loadBugRound(); }
+      else finishLevel(4);
+    }, 3000);
+  }
 }
 function setBugMessage(text, type) { const el = document.getElementById('bug-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 5. ПАЗЛ =====
+/* ===================== 5. ПАЗЛ ===================== */
 let puzzle = { board: [], moves: 0 };
 function startPuzzleGame() {
   puzzle.board = [1,2,3,4,5,6,7,8,0];
@@ -962,7 +1222,7 @@ function movePuzzle(idx) {
 function checkPuzzleWin() { if (puzzle.board.every((val, i) => val === (i + 1) % 9)) { game.score += 25; updateScore(); setPuzzleMessage('🎉 Собрано! +25', 'ok'); setTimeout(() => finishLevel(5), 2000); } }
 function setPuzzleMessage(text, type) { const el = document.getElementById('puzzle-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 6. ПАМЯТЬ =====
+/* ===================== 6. ПАМЯТЬ ===================== */
 let memory = { cards: [], flipped: [], matched: 0, pairs: 4, lock: false };
 function startMemoryGame() {
   memory.pairs = game.difficulty === 'easy' ? 4 : 6; let emojis = ['💻', '🖥️', '💾', '⌨️', '🖱️', '🖨️'].slice(0, memory.pairs);
@@ -986,7 +1246,7 @@ function checkMemory() {
 }
 function setMemoryMessage(text, type) { const el = document.getElementById('memory-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 7. ШИФР ЦЕЗАРЯ =====
+/* ===================== 7. ШИФР ЦЕЗАРЯ ===================== */
 const CAESAR_SHIFT = 2;
 let cipher = { round: 1, totalRounds: 1, word: '', encoded: '' };
 function startCipherGame() { cipher.round = 1; cipher.totalRounds = game.difficulty === 'easy' ? 1 : 3; loadCipherRound(); showScreen('screen-cipher'); }
@@ -1012,7 +1272,7 @@ function checkCipher() {
 function setCipherMessage(text, type) { const el = document.getElementById('cipher-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('screen-cipher').classList.contains('active')) checkCipher(); });
 
-// ===== 8. СИСТЕМЫ СЧИСЛЕНИЯ =====
+/* ===================== 8. СИСТЕМЫ СЧИСЛЕНИЯ ===================== */
 let numsys = { round: 1, totalRounds: 3, mode: 'b2d', value: 0, bin: '' };
 function startNumsysGame() {
   numsys.round = 1; numsys.totalRounds = game.difficulty === 'easy' ? 3 : 4;
@@ -1024,42 +1284,29 @@ function loadNumsysRound() {
   const maxBits = game.difficulty === 'easy' ? 4 : 6;
   numsys.value = Math.floor(Math.random() * (Math.pow(2, maxBits) - 1)) + 1;
   numsys.bin = numsys.value.toString(2);
-
   const task = document.getElementById('numsys-task');
   const desc = document.getElementById('numsys-desc');
   const input = document.getElementById('numsys-input');
   if (numsys.mode === 'b2d') {
     task.innerHTML = numsys.bin + '<sub>2</sub> → ?<sub>10</sub>';
-    desc.textContent = 'Переведи двоичное число в десятичное. Умножь каждую цифру на 2 в степени позиции (справа налево, начиная с 0) и сложи результаты.';
+    desc.textContent = 'Переведи двоичное число в десятичное.';
     input.placeholder = 'Ответ числом'; input.inputMode = 'numeric';
   } else {
     task.innerHTML = numsys.value + '<sub>10</sub> → ?<sub>2</sub>';
-    desc.textContent = 'Переведи десятичное число в двоичное. Подбери степени двойки, которые в сумме дают число, и поставь под ними 1.';
+    desc.textContent = 'Переведи десятичное число в двоичное.';
     input.placeholder = 'Ответ из 0 и 1'; input.inputMode = 'text';
   }
   renderNumsysVisual();
   input.value = ''; setNumsysMessage('', '');
 }
 function renderNumsysVisual() {
-  const bits = numsys.bin.split('');
-  const len = bits.length;
-  let html = '';
+  const bits = numsys.bin.split(''); const len = bits.length; let html = '';
   for (let i = 0; i < len; i++) {
-    const bit = bits[i];
-    const power = len - 1 - i;
-    const value = parseInt(bit) * Math.pow(2, power);
+    const bit = bits[i]; const power = len - 1 - i; const value = parseInt(bit) * Math.pow(2, power);
     if (numsys.mode === 'b2d') {
-      html += `<div class="bit-box">
-        <div class="bit ${bit === '1' ? 'one' : ''}">${bit}</div>
-        <div class="weight">× 2<sup>${power}</sup></div>
-        <div class="weight" style="color:#ffd93d; font-weight:bold;">= ${value}</div>
-      </div>`;
+      html += `<div class="bit-box"><div class="bit ${bit === '1' ? 'one' : ''}">${bit}</div><div class="weight">× 2<sup>${power}</sup></div><div class="weight" style="color:#ffd93d; font-weight:bold;">= ${value}</div></div>`;
     } else {
-      html += `<div class="bit-box">
-        <div class="bit">?</div>
-        <div class="weight">2<sup>${power}</sup></div>
-        <div class="weight" style="color:#aaa;">=${Math.pow(2, power)}</div>
-      </div>`;
+      html += `<div class="bit-box"><div class="bit">?</div><div class="weight">2<sup>${power}</sup></div><div class="weight" style="color:#aaa;">=${Math.pow(2, power)}</div></div>`;
     }
   }
   document.getElementById('numsys-visual').innerHTML = html;
@@ -1090,7 +1337,7 @@ function checkNumsys() {
 function setNumsysMessage(text, type) { const el = document.getElementById('numsys-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('screen-numsys').classList.contains('active')) checkNumsys(); });
 
-// ===== 9. ЛОГИКА =====
+/* ===================== 9. ЛОГИКА ===================== */
 let logic = { round: 1, totalRounds: 3, answer: 0 };
 function startLogicGame() {
   logic.round = 1; logic.totalRounds = game.difficulty === 'easy' ? 3 : 5;
@@ -1107,7 +1354,6 @@ function loadLogicRound() {
   let a = Math.random() > 0.5 ? 1 : 0;
   let b = Math.random() > 0.5 ? 1 : 0;
   let gate, ans;
-  
   if (isNot) {
     gate = { name: 'NOT (НЕ)', symbol: '¬' };
     ans = a === 1 ? 0 : 1;
@@ -1138,7 +1384,7 @@ function checkLogic(val) {
 }
 function setLogicMessage(text, type) { const el = document.getElementById('logic-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
-// ===== 10. СОРТИРОВКА =====
+/* ===================== 10. СОРТИРОВКА ===================== */
 let sorting = { round: 1, totalRounds: 3, numbers: [], sortedFlags: [], expectedOrder: [], currentStep: 0 };
 function startSortingGame() {
   sorting.round = 1; sorting.totalRounds = game.difficulty === 'easy' ? 3 : 5;
@@ -1151,19 +1397,15 @@ function loadSortingRound() {
   for(let i=0; i<count; i++) nums.push(Math.floor(Math.random() * 90) + 10);
   nums = [...new Set(nums)];
   while(nums.length < count) nums.push(Math.floor(Math.random() * 90) + 10);
-  
   sorting.numbers = shuffle(nums);
   sorting.sortedFlags = new Array(count).fill(false);
   sorting.expectedOrder = [...sorting.numbers].sort((a,b) => a - b);
   sorting.currentStep = 0;
-  
-  renderSorting();
-  setSortingMessage('', '');
+  renderSorting(); setSortingMessage('', '');
 }
 function renderSorting() {
   document.getElementById('sorting-grid').innerHTML = sorting.numbers.map((num, i) => {
-    let cls = 'sort-item';
-    if (sorting.sortedFlags[i]) cls += ' sorted';
+    let cls = 'sort-item'; if (sorting.sortedFlags[i]) cls += ' sorted';
     return `<div class="${cls}" onclick="clickSort(${i})">${num}</div>`;
   }).join('');
 }
@@ -1171,9 +1413,7 @@ function clickSort(idx) {
   if (sorting.sortedFlags[idx]) return;
   const expected = sorting.expectedOrder[sorting.currentStep];
   if (sorting.numbers[idx] === expected) {
-    sorting.sortedFlags[idx] = true;
-    sorting.currentStep++;
-    renderSorting();
+    sorting.sortedFlags[idx] = true; sorting.currentStep++; renderSorting();
     if (sorting.currentStep === sorting.numbers.length) {
       const points = game.difficulty === 'easy' ? 15 : 25; game.score += points; updateScore();
       setSortingMessage(`✅ Отсортировано! +${points}`, 'ok');
@@ -1183,13 +1423,144 @@ function clickSort(idx) {
       }, 1500);
     }
   } else {
-    const el = document.querySelectorAll('.sort-item')[idx];
-    el.classList.add('wrong');
+    const el = document.querySelectorAll('.sort-item')[idx]; el.classList.add('wrong');
     setTimeout(() => el.classList.remove('wrong'), 400);
     setSortingMessage('❌ Не то число! Ищи наименьшее из оставшихся.', 'err');
   }
 }
 function setSortingMessage(text, type) { const el = document.getElementById('sorting-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
+
+/* ===================== 11. ТРАССИРОВКА (новая) ===================== */
+let trace = { round: 1, totalRounds: 3, answer: 0 };
+function startTraceGame() {
+  trace.round = 1;
+  trace.totalRounds = game.difficulty === 'easy' ? 3 : 4;
+  loadTraceRound();
+  showScreen('screen-trace');
+}
+function loadTraceRound() {
+  document.getElementById('trace-progress').textContent = `Задача ${trace.round} из ${trace.totalRounds}`;
+
+  let code, question, answer, desc;
+  if (game.difficulty === 'easy') {
+    const tasks = [
+      { code: [ { text: 'x = 3' }, { text: 'y = 5' }, { text: 'x = x + y' } ], question: 'x = ?', answer: 8, desc: 'Найди значение x в конце программы.' },
+      { code: [ { text: 'a = 10' }, { text: 'b = 2' }, { text: 'a = a / b' } ], question: 'a = ?', answer: 5, desc: 'Найди значение a в конце программы.' },
+      { code: [ { text: 'n = 4' }, { text: 'm = n * 2' }, { text: 'n = m - n' } ], question: 'n = ?', answer: 4, desc: 'n пересчитывается через m. Следи за порядком!' }
+    ];
+    const t = tasks[trace.round - 1];
+    code = t.code; question = t.question; answer = t.answer; desc = t.desc;
+  } else {
+    const tasks = [
+      { code: [ { text: 'a = 2' }, { text: 'b = 3' }, { text: 'a = a * b' }, { text: 'b = a + 1' }, { text: 'a = a + b' } ], question: 'a = ?', answer: 13, desc: 'Три присваивания. Считай по порядку.' },
+      { code: [ { text: 'x = 5' }, { text: 'y = 10' }, { text: 'x = y - x' }, { text: 'y = x * 2' }, { text: 'x = x + y' } ], question: 'x = ?', answer: 15, desc: 'x меняется дважды. Порядок важен!' },
+      { code: [ { text: 'n = 10' }, { text: 'если n > 5:' }, { text: 'n = n - 3', indent: true }, { text: 'иначе:' }, { text: 'n = n + 3', indent: true } ], question: 'n = ?', answer: 7, desc: 'Здесь есть условие. Какая ветка выполнится?' },
+      { code: [ { text: 'i = 1' }, { text: 's = 0' }, { text: 'пока i <= 3:' }, { text: 's = s + i', indent: true }, { text: 'i = i + 1', indent: true } ], question: 's = ?', answer: 6, desc: 'Цикл выполнится 3 раза. Сложи 1 + 2 + 3.' }
+    ];
+    const t = tasks[trace.round - 1];
+    code = t.code; question = t.question; answer = t.answer; desc = t.desc;
+  }
+  trace.answer = answer;
+  document.getElementById('trace-desc').textContent = desc;
+  document.getElementById('trace-code').innerHTML = code.map(l => {
+    let html = l.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    html = html.replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+    html = html.replace(/\b(если|иначе|пока|для)\b/g, '<span class="op">$1</span>');
+    return `<div class="trace-line ${l.indent ? 'indent' : ''}">${html}</div>`;
+  }).join('');
+  document.getElementById('trace-question').textContent = question;
+  document.getElementById('trace-input').value = '';
+  setTraceMessage('', '');
+}
+function checkTrace() {
+  const raw = document.getElementById('trace-input').value.trim();
+  if (!raw) { setTraceMessage('🤔 Введи ответ!', 'info'); return; }
+  if (!/^-?\d+$/.test(raw)) { setTraceMessage('❌ Введи целое число!', 'err'); return; }
+  if (parseInt(raw, 10) === trace.answer) {
+    const points = game.difficulty === 'easy' ? 10 : 20;
+    game.score += points; updateScore();
+    setTraceMessage(`✅ Верно! +${points}`, 'ok');
+    setTimeout(() => {
+      if (trace.round < trace.totalRounds) { trace.round++; loadTraceRound(); }
+      else finishLevel(11);
+    }, 1500);
+  } else {
+    setTraceMessage('❌ Неверно. Пройди по коду построчно, обновляя переменные.', 'err');
+  }
+}
+function setTraceMessage(text, type) { const el = document.getElementById('trace-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && document.getElementById('screen-trace').classList.contains('active')) checkTrace(); });
+
+/* ===================== 12. БЛОК-СХЕМА (новая) ===================== */
+let flow = { round: 1, totalRounds: 3, placed: [], correct: [], available: [] };
+function startFlowGame() {
+  flow.round = 1;
+  flow.totalRounds = game.difficulty === 'easy' ? 3 : 4;
+  loadFlowRound();
+  showScreen('screen-flow');
+}
+function loadFlowRound() {
+  document.getElementById('flow-progress').textContent = `Схема ${flow.round} из ${flow.totalRounds}`;
+
+  let title, blocks, desc;
+  if (game.difficulty === 'easy') {
+    const tasks = [
+      { title: '🔢 Сумма двух чисел', blocks: ['▶ Начало', '📥 Ввод a', '📥 Ввод b', '⚙️ s = a + b', '🖨️ Вывод s', '⬛ Конец'], desc: 'Собери алгоритм суммы двух чисел.' },
+      { title: '🎂 Возраст', blocks: ['▶ Начало', '📥 Ввод года рождения', '⚙️ Возраст = 2026 − год', '🖨️ Вывод возраста', '⬛ Конец'], desc: 'Алгоритм вычисления возраста.' },
+      { title: '📐 Площадь прямоугольника', blocks: ['▶ Начало', '📥 Ввод a', '📥 Ввод b', '⚙️ S = a × b', '🖨️ Вывод S', '⬛ Конец'], desc: 'Считаем площадь прямоугольника.' }
+    ];
+    const t = tasks[flow.round - 1];
+    title = t.title; blocks = t.blocks; desc = t.desc;
+  } else {
+    const tasks = [
+      { title: '📊 Среднее трёх чисел', blocks: ['▶ Начало', '📥 Ввод a', '📥 Ввод b', '📥 Ввод c', '⚙️ S = a + b + c', '⚙️ avg = S / 3', '🖨️ Вывод avg', '⬛ Конец'], desc: 'Среднее арифметическое.' },
+      { title: '📈 Максимум из двух', blocks: ['▶ Начало', '📥 Ввод a', '📥 Ввод b', '❓ a > b?', '🖨️ Вывод a (если да)', '🖨️ Вывод b (если нет)', '⬛ Конец'], desc: 'Найди наибольшее из двух чисел.' },
+      { title: '🧮 Формула Герона', blocks: ['▶ Начало', '📥 Ввод a', '📥 Ввод b', '📥 Ввод c', '⚙️ p = (a + b + c) / 2', '⚙️ S = √(p(p-a)(p-b)(p-c))', '🖨️ Вывод S', '⬛ Конец'], desc: 'Площадь треугольника по трём сторонам.' },
+      { title: '💱 Конвертация валюты', blocks: ['▶ Начало', '📥 Ввод суммы в ₽', '📥 Ввод курса $', '⚙️ $ = ₽ / курс', '🖨️ Вывод результата', '⬛ Конец'], desc: 'Перевод рублей в доллары.' }
+    ];
+    const t = tasks[flow.round - 1];
+    title = t.title; blocks = t.blocks; desc = t.desc;
+  }
+
+  flow.correct = [...blocks];
+  flow.placed = [blocks[0]]; // ▶ Начало уже стоит
+  flow.available = shuffle(blocks.slice(1));
+
+  document.getElementById('flow-title').textContent = title;
+  document.getElementById('flow-desc').textContent = desc;
+  renderFlow();
+  setFlowMessage('', '');
+}
+function renderFlow() {
+  document.getElementById('flow-assembly').innerHTML = flow.placed.map((b, i) =>
+    `<div class="flow-assembly-item">${b}</div>${i < flow.placed.length - 1 ? '<div class="flow-arrow">↓</div>' : ''}`
+  ).join('');
+  document.getElementById('flow-available').innerHTML = flow.available.map((b, i) =>
+    `<div class="flow-block" onclick="clickFlowBlock(${i})">${b}</div>`
+  ).join('');
+}
+function clickFlowBlock(idx) {
+  const block = flow.available[idx];
+  const nextExpected = flow.correct[flow.placed.length];
+  if (block === nextExpected) {
+    flow.placed.push(block);
+    flow.available.splice(idx, 1);
+    renderFlow();
+    setFlowMessage('✓ Верно!', 'ok');
+    if (flow.placed.length === flow.correct.length) {
+      const points = game.difficulty === 'easy' ? 15 : 25;
+      game.score += points; updateScore();
+      setFlowMessage(`✅ Схема собрана! +${points}`, 'ok');
+      setTimeout(() => {
+        if (flow.round < flow.totalRounds) { flow.round++; loadFlowRound(); }
+        else finishLevel(12);
+      }, 1500);
+    }
+  } else {
+    setFlowMessage('❌ Не тот блок. Подумай, что должно идти следующим.', 'err');
+  }
+}
+function setFlowMessage(text, type) { const el = document.getElementById('flow-message'); el.textContent = text; el.className = 'game-message ' + (type || ''); }
 
 // Инициализация
 renderLearnChips();
